@@ -1,2 +1,2 @@
-data/*.csv
-data/*.zip
+data/**/*.csv
+data/**/*.zip
