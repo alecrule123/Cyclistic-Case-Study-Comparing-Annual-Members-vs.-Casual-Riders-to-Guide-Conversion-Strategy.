@@ -1,1 +1,49 @@
+# Data Cleaning Log
 
+## 1. Project Overview
+
+**Project:** Cyclistic Bike-Share Analysis  
+**Tool:** Google BigQuery  
+**Language:** SQL  
+**Dataset:** Cyclistic Historical Bike-Share Trip Data  
+**Planned Analysis Period:** December 2025 – November 2026
+
+### Purpose
+This document records the steps taken to inspect, clean, and prepare the Cyclistic bike-share dataset for analysis. It also documents data quality issues, observations, and decisions made throughout the process.
+
+---
+
+## 2. Data Collection and Initial Inspection
+
+| Step | Work Performed | Observations / Notes |
+|---|---|---|
+| 1 | Downloaded 12 monthly datasets | December 2025 – November 2026 |
+| 2 | Extracted monthly ZIP archives | Extracted CSV files are being stored locally. |
+| 3 | Reviewed monthly filenames | Observed a possible January 2026 filename discrepancy. The extracted CSV filename appeared to indicate 2025, although it was a different file from the January 2025 dataset. Requires verification against the actual ride dates. |
+
+---
+
+## 3. Data Cleaning Process
+
+*To be completed as the data is imported, inspected, and cleaned in BigQuery.*
+
+---
+
+## 4. Data Quality Summary
+
+*To be completed after inspecting and cleaning the dataset.*
+
+| Measurement | Initial Dataset | Final Dataset |
+|---|---|---|
+| Total records | TBD | TBD |
+| Duplicate ride IDs | TBD | TBD |
+| Missing values | TBD | TBD |
+| Invalid ride records | TBD | TBD |
+
+---
+
+## 5. Additional Notes and Decisions
+
+- Original ZIP archives and extracted CSV files are being kept locally to preserve the source data.
+- Original datasets will remain unchanged during the cleaning process.
+- The possible January 2026 filename discrepancy will be investigated during data inspection.
