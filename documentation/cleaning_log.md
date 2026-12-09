@@ -3,8 +3,7 @@
 ## 1. Project Overview
 
 **Project:** Cyclistic Bike-Share Analysis  
-**Tool:** Google BigQuery  
-**Language:** SQL  
+**Tools:** Google BigQuery, SQL  
 **Dataset:** Cyclistic Historical Bike-Share Trip Data  
 **Planned Analysis Period:** December 2025 – November 2026
 
