@@ -2,8 +2,8 @@
 -- 1. Combine Monthly Tables
 -- =====================================================
 
--- Combined all 12 monthly tables into one table using
--- UNION ALL. Converted ride_id from INTEGER to STRING using CAST function for both October, November (2026) to maintain consistent data types.
+-- Combined all 12 monthly tables into one table using UNION ALL
+-- Converted ride_id from INTEGER to STRING using CAST function for both October, November (2026) to maintain consistent data types.
 
 CREATE OR REPLACE TABLE
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_combined` AS
