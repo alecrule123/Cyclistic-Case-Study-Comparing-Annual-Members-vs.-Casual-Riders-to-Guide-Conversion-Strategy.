@@ -28,7 +28,12 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
     - Used automatic schema detection during each import.
 2. Queried INFORMATION_SCHEMA.COLUMNS to inspect column names and data types; compared schemas to identify inconsistencies between tables and any potentially incorrect schemas.
     - Identified `ride_id` having two months (October and November 2026) listed as INT rather than STRING data type
-
+3. Identified and removed duplicate records.
+   - Identified 35 duplicate ride IDs, each appearing twice.
+   - Inspected all 70 associated records and confirmed they were identical.
+   - Removed 35 redundant records using `SELECT DISTINCT`.
+   - Created a new deduplicated table while preserving the original combined dataset.
+   
 ---
 
 ## 4. Data Quality Summary
