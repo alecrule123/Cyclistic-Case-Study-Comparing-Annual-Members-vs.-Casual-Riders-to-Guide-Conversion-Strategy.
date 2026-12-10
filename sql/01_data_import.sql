@@ -1,16 +1,11 @@
 -- =====================================================
--- 01_DATA_IMPORT.SQL
--- Cyclistic Bike-Share Analysis
+-- 1. Data Import and Schema Inspection
 -- =====================================================
 
--- PURPOSE:
--- Inspect the column names and data types across all
--- 12 monthly tables to identify schema inconsistencies.
-
-
--- =====================================================
--- 1. SCHEMA INSPECTION
--- =====================================================
+-- 1.1 Inspect Monthly Table Schemas
+-- Used INFORMATION_SCHEMA.COLUMNS to review column names
+-- and data types across all 12 monthly tables.
+-- This helped identify inconsistencies between tables.
 
 SELECT
     table_name,
