@@ -427,3 +427,50 @@ SELECT
   )
 FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_deduplicated`;
+
+-- =====================================================
+-- 4.4 Verify Whitespace Cleaning
+-- =====================================================
+
+-- Confirm no leading or trailing spaces remain in start_station_name.
+-- Confirm no leading or trailing spaces remain in end_station_name.
+-- Confirm no leading or trailing spaces remain in start_station_id.
+-- Confirm no leading or trailing spaces remain in end_station_id.
+
+SELECT
+  'start_station_name' AS column_name,
+  COUNT(*) AS remaining_affected_records
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+WHERE
+  start_station_name != TRIM(start_station_name)
+
+UNION ALL
+
+SELECT
+  'end_station_name',
+  COUNT(*)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+WHERE
+  end_station_name != TRIM(end_station_name)
+
+UNION ALL
+
+SELECT
+  'start_station_id',
+  COUNT(*)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+WHERE
+  start_station_id != TRIM(start_station_id)
+
+UNION ALL
+
+SELECT
+  'end_station_id',
+  COUNT(*)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+WHERE
+  end_station_id != TRIM(end_station_id);
