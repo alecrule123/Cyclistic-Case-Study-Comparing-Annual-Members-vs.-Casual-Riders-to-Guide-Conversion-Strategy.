@@ -35,12 +35,14 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
 
 *To be completed after inspecting and cleaning the dataset.*
 
-| Measurement | Initial Dataset | Final Dataset |
-|---|---|---|
-| Total records | 6,386,317 | TBD |
-| Duplicate ride IDs | TBD | TBD |
-| Missing values | TBD | TBD |
-| Invalid ride records | TBD | TBD |
+| Measurement | Result |
+|---|---|
+| Initial total records | 6,386,317 |
+| Final total records | TBD |
+| Duplicate records identified and removed | TBD |
+| Records with missing values identified | TBD |
+| Records with missing values removed | TBD |
+| Invalid records identified and removed | TBD |
 
 ---
 
