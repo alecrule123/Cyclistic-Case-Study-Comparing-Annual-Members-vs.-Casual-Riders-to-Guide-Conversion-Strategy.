@@ -24,9 +24,9 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
 
 ## 3. Data Cleaning Process
 
-- Imported the 12 monthly CSV datasets into BigQuery.
+1. Imported the 12 monthly CSV datasets into BigQuery.
     - Used automatic schema detection during each import.
-- Queried INFORMATION_SCHEMA.COLUMNS to inspect column names and data types; compared schemas to identify inconsistencies between tables and any potentially incorrect schemas.
+2. Queried INFORMATION_SCHEMA.COLUMNS to inspect column names and data types; compared schemas to identify inconsistencies between tables and any potentially incorrect schemas.
 
 ---
 
