@@ -33,7 +33,17 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
    - Inspected all 70 associated records and confirmed they were identical.
    - Removed 35 redundant records using `SELECT DISTINCT`.
    - Created a new deduplicated table while preserving the original combined dataset.
-   
+4. Identified and removed leading and trailing spaces from station columns.
+   - Inspected all four station columns for leading and trailing spaces.
+   - Identified affected values and counted their individual occurrences.
+   - Total affected records by column:
+     - `start_station_name`: [33,649]
+     - `end_station_name`: [35,446]
+     - `start_station_id`: [643]
+     - `end_station_id`: [587]
+   - Used `TRIM()` to remove extra spaces from station names and IDs.
+   - Created a new cleaned table while preserving the previous deduplicated dataset.
+      
 ---
 
 ## 4. Data Quality Summary
