@@ -233,3 +233,64 @@ SELECT
   start_station_name,
   started_at
 FROM `cyclistic-bike-share-analysis0.cyclistic_data.november_2026`;
+
+-- =====================================================
+-- 3. Identify and Remove Duplicate Records
+-- =====================================================
+
+-- 3.1 Identify Duplicate Ride IDs
+
+-- Identified ride IDs appearing more than once
+-- in the combined dataset.
+
+SELECT
+  ride_id,
+  COUNT(*) AS ride_count
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_combined`
+GROUP BY
+  ride_id
+HAVING
+  COUNT(*) > 1
+ORDER BY
+  ride_count DESC;
+
+
+-- 3.2 Inspect Duplicate Records
+
+-- Retrieved all records with duplicate ride IDs
+-- to compare their values and verify whether
+-- they were exact duplicates.
+
+SELECT
+  *
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_combined`
+WHERE
+  ride_id IN (
+    SELECT
+      ride_id
+    FROM
+      `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_combined`
+    GROUP BY
+      ride_id
+    HAVING
+      COUNT(*) > 1
+  )
+ORDER BY
+  ride_id;
+
+
+-- 3.3 Remove Duplicate Records
+
+-- Created a new table using SELECT DISTINCT
+-- to remove 35 exact duplicate records.
+-- Original combined table remains unchanged.
+
+CREATE OR REPLACE TABLE
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_deduplicated` AS
+
+SELECT DISTINCT
+  *
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_combined`;
