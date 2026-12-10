@@ -294,3 +294,111 @@ SELECT DISTINCT
   *
 FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_combined`;
+
+-- =====================================================
+-- 4.1 Identify Values with Leading or Trailing Spaces
+-- =====================================================
+
+-- Identify affected start_station_name values and count occurrences.
+SELECT
+  'start_station_name' AS column_name,
+  CONCAT('[', start_station_name, ']') AS affected_value,
+  COUNT(*) AS occurrences
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_deduplicated`
+WHERE
+  start_station_name != TRIM(start_station_name)
+GROUP BY
+  start_station_name
+
+UNION ALL
+
+-- Identify affected end_station_name values and count occurrences.
+SELECT
+  'end_station_name',
+  CONCAT('[', end_station_name, ']'),
+  COUNT(*)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_deduplicated`
+WHERE
+  end_station_name != TRIM(end_station_name)
+GROUP BY
+  end_station_name
+
+UNION ALL
+
+-- Identify affected start_station_id values and count occurrences.
+SELECT
+  'start_station_id',
+  CONCAT('[', start_station_id, ']'),
+  COUNT(*)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_deduplicated`
+WHERE
+  start_station_id != TRIM(start_station_id)
+GROUP BY
+  start_station_id
+
+UNION ALL
+
+-- Identify affected end_station_id values and count occurrences.
+SELECT
+  'end_station_id',
+  CONCAT('[', end_station_id, ']'),
+  COUNT(*)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_deduplicated`
+WHERE
+  end_station_id != TRIM(end_station_id)
+GROUP BY
+  end_station_id
+
+ORDER BY
+  column_name,
+  affected_value;
+
+-- =====================================================
+-- 4.2 Count Total Records with Extra Spaces
+-- =====================================================
+
+-- Count affected start_station_name records.
+SELECT
+  'start_station_name' AS column_name,
+  COUNT(*) AS affected_records
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_deduplicated`
+WHERE
+  start_station_name != TRIM(start_station_name)
+
+UNION ALL
+
+-- Count affected end_station_name records.
+SELECT
+  'end_station_name',
+  COUNT(*)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_deduplicated`
+WHERE
+  end_station_name != TRIM(end_station_name)
+
+UNION ALL
+
+-- Count affected start_station_id records.
+SELECT
+  'start_station_id',
+  COUNT(*)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_deduplicated`
+WHERE
+  start_station_id != TRIM(start_station_id)
+
+UNION ALL
+
+-- Count affected end_station_id records.
+SELECT
+  'end_station_id',
+  COUNT(*)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_deduplicated`
+WHERE
+  end_station_id != TRIM(end_station_id);
