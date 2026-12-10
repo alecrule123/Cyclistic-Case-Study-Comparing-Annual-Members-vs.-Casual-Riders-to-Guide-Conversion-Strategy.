@@ -402,3 +402,28 @@ FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_deduplicated`
 WHERE
   end_station_id != TRIM(end_station_id);
+
+-- =====================================================
+-- 4.3 Remove Leading and Trailing Spaces
+-- =====================================================
+
+-- Remove leading and trailing spaces from start_station_name.
+-- Remove leading and trailing spaces from end_station_name.
+-- Remove leading and trailing spaces from start_station_id.
+-- Remove leading and trailing spaces from end_station_id.
+
+-- Create a new cleaned table while preserving the
+-- previous deduplicated dataset.
+
+CREATE OR REPLACE TABLE
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed` AS
+
+SELECT
+  * REPLACE (
+    TRIM(start_station_name) AS start_station_name,
+    TRIM(end_station_name) AS end_station_name,
+    TRIM(start_station_id) AS start_station_id,
+    TRIM(end_station_id) AS end_station_id
+  )
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_deduplicated`;
