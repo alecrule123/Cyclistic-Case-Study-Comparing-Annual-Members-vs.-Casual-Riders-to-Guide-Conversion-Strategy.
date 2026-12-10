@@ -44,6 +44,8 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
      - `end_station_id`: [587]
    - Used `TRIM()` to remove extra spaces from station names and IDs.
    - Created a new cleaned table while preserving the previous deduplicated dataset.
+   - Verified the cleaning process by checking all four station columns again.
+   - Confirmed no leading or trailing spaces remained in any of the four columns.
       
 ---
 
