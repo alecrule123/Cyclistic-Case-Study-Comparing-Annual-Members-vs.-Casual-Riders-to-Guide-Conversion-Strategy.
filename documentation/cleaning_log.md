@@ -48,7 +48,13 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
    - Confirmed no leading or trailing spaces remained in any of the four columns.
 5. Identified and investigated missing values.
    - Inspected all 13 columns for NULL values and counted missing records.
-   - Found missing values in `start_station_name`, `start_station_id`, `end_station_name`, `end_station_id`, `end_lat`, and `end_lng`.
+   - Missing values identified:
+     - `start_station_name`: 1,305,589
+     - `start_station_id`: 1,305,589
+     - `end_station_name`: 1,371,505
+     - `end_station_id`: 1,371,666
+     - `end_lat`: 5,169
+     - `end_lng`: 5,169
    - Compared missing station names and IDs to determine whether missing values occurred together.
    - Confirmed all 1,305,589 records with missing starting station information were missing both the name and ID.
    - Found 1,371,505 records with both ending station fields missing and 161 records with a missing ending station ID but an available station name.
