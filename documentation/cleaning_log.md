@@ -46,7 +46,11 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
    - Created a new cleaned table while preserving the previous deduplicated dataset.
    - Verified the cleaning process by checking all four station columns again.
    - Confirmed no leading or trailing spaces remained in any of the four columns.
-      
+5. Compared missing station names and IDs.
+   - Confirmed all 1,305,589 records with missing starting station information were missing both the name and ID.
+   - Found 1,371,505 records with both ending station fields missing and 161 records with a missing ending station ID but an available station name.
+   - Retained these records because the missing station information does not prevent the primary ride-duration and rider-type analyses.
+           
 ---
 
 ## 4. Data Quality Summary
