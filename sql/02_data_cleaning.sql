@@ -583,6 +583,9 @@ SELECT
 FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`;
 
+-- Results identified missing values in station names, station IDs,
+-- and ending coordinates, prompting further investigation 
+
 -- =====================================================
 -- 5.2 Compare Missing Station Names and IDs
 -- =====================================================
