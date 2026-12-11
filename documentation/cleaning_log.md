@@ -59,7 +59,14 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
    - Confirmed all 1,305,589 records with missing starting station information were missing both the name and ID.
    - Found 1,371,505 records with both ending station fields missing and 161 records with a missing ending station ID but an available station name.
    - Retained these records because the missing station information does not prevent the primary ride-duration and rider-type analyses.
-           
+6. Identified and excluded records with invalid timestamps.
+   - Identified 249 records where `ended_at` occurred before `started_at`.
+   - Determined these records could not provide reliable ride-duration measurements.
+   - Excluded the 249 records from the cleaned dataset while preserving the previous dataset.
+   - Created a new validated table named `cyclistic_trips_validated`.
+   - Reduced the dataset from 6,386,282 to 6,386,033 records.
+   - Verified that no records with invalid timestamp order remained.
+                
 ---
 
 ## 4. Data Quality Summary
