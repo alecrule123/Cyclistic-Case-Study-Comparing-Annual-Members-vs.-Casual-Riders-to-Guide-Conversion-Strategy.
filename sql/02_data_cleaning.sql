@@ -697,3 +697,44 @@ WHERE
   ended_at < started_at;
 
 -- Confirmed 0 records with invalid timestamp order remain.
+
+-- =====================================================
+-- 7.1 Identify Unexpected Category Values
+-- =====================================================
+
+-- Inspect distinct rider and bike categories and count their occurrences
+-- to identify any unexpected or inconsistent values.
+
+-- Check rider categories.
+SELECT
+  member_casual,
+  COUNT(*) AS occurrences
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_validated`
+GROUP BY
+  member_casual
+ORDER BY
+  occurrences DESC;
+
+-- Results:
+-- member: 4,118,024
+-- casual: 2,268,009
+
+
+-- Check bike categories.
+SELECT
+  rideable_type,
+  COUNT(*) AS occurrences
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_validated`
+GROUP BY
+  rideable_type
+ORDER BY
+  occurrences DESC;
+
+-- Results:
+-- electric_bike: 4,632,711
+-- classic_bike: 1,753,322
+
+-- Confirmed all returned values were expected.
+-- No unexpected category values were identified.
