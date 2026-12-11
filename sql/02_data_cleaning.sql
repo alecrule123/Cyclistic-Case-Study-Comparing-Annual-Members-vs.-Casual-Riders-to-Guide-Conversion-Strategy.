@@ -614,3 +614,86 @@ SELECT
 
 FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`;
+
+-- =====================================================
+-- 6.1 Identify Invalid Timestamps
+-- =====================================================
+
+-- Find rides where the ending timestamp occurs before
+-- the starting timestamp.
+
+SELECT
+  ride_id,
+  started_at,
+  ended_at,
+  member_casual,
+  rideable_type
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+WHERE
+  ended_at < started_at
+ORDER BY
+  started_at;
+
+-- Identified 249 records with invalid timestamp order.
+
+
+-- =====================================================
+-- 6.2 Exclude Records with Invalid Timestamps
+-- =====================================================
+
+-- Exclude the 249 records identified in query 6.1.
+-- Create a new table while preserving the previous dataset.
+
+CREATE OR REPLACE TABLE
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_validated` AS
+
+SELECT
+  *
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+WHERE
+  ended_at >= started_at;
+
+
+-- =====================================================
+-- 6.3 Verify Record Count After Cleaning
+-- =====================================================
+
+-- Compare record counts before and after excluding
+-- records with invalid timestamps.
+
+SELECT
+  'Before cleaning' AS dataset,
+  COUNT(*) AS total_records
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+
+UNION ALL
+
+SELECT
+  'After cleaning',
+  COUNT(*)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_validated`;
+
+-- Confirmed 249 records were excluded.
+-- Before cleaning: 6,386,282 records.
+-- After cleaning: 6,386,033 records.
+
+
+-- =====================================================
+-- 6.4 Verify No Invalid Timestamps Remain
+-- =====================================================
+
+-- Check for any remaining rides where the ending
+-- timestamp occurs before the starting timestamp.
+
+SELECT
+  COUNT(*) AS remaining_invalid_records
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_validated`
+WHERE
+  ended_at < started_at;
+
+-- Confirmed 0 records with invalid timestamp order remain.
