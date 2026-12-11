@@ -66,7 +66,7 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
    - Created a new validated table named `cyclistic_trips_validated`.
    - Reduced the dataset from 6,386,282 to 6,386,033 records.
    - Verified that no records with invalid timestamp order remained.
- 7. Inspected rider and bike categories for unexpected values.
+7. Inspected rider and bike categories for unexpected values.
    - Examined distinct values and counted occurrences in `member_casual` and `rideable_type`.
    - Confirmed `member_casual` contained only `member` and `casual`, accounting for all 6,386,033 records.
    - Confirmed `rideable_type` contained only `electric_bike` and `classic_bike`, accounting for all 6,386,033 records.
