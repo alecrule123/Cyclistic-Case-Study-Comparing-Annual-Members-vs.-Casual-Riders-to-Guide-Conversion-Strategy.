@@ -474,3 +474,140 @@ FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
 WHERE
   end_station_id != TRIM(end_station_id);
+
+-- =====================================================
+-- 5.1 Identify Missing Values
+-- =====================================================
+
+-- Count NULL values in each column.
+
+SELECT
+  'end_lat' AS column_name,
+  COUNTIF(end_lat IS NULL) AS missing_records
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+
+UNION ALL
+
+SELECT
+  'end_lng',
+  COUNTIF(end_lng IS NULL)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+
+UNION ALL
+
+SELECT
+  'end_station_id',
+  COUNTIF(end_station_id IS NULL)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+
+UNION ALL
+
+SELECT
+  'end_station_name',
+  COUNTIF(end_station_name IS NULL)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+
+UNION ALL
+
+SELECT
+  'ended_at',
+  COUNTIF(ended_at IS NULL)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+
+UNION ALL
+
+SELECT
+  'member_casual',
+  COUNTIF(member_casual IS NULL)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+
+UNION ALL
+
+SELECT
+  'ride_id',
+  COUNTIF(ride_id IS NULL)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+
+UNION ALL
+
+SELECT
+  'rideable_type',
+  COUNTIF(rideable_type IS NULL)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+
+UNION ALL
+
+SELECT
+  'start_lat',
+  COUNTIF(start_lat IS NULL)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+
+UNION ALL
+
+SELECT
+  'start_lng',
+  COUNTIF(start_lng IS NULL)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+
+UNION ALL
+
+SELECT
+  'start_station_id',
+  COUNTIF(start_station_id IS NULL)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+
+UNION ALL
+
+SELECT
+  'start_station_name',
+  COUNTIF(start_station_name IS NULL)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`
+
+UNION ALL
+
+SELECT
+  'started_at',
+  COUNTIF(started_at IS NULL)
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`;
+
+-- =====================================================
+-- 5.2 Compare Missing Station Names and IDs
+-- =====================================================
+
+-- Determine whether missing station names and IDs
+-- occur together or independently.
+
+SELECT
+  COUNTIF(start_station_name IS NULL AND start_station_id IS NULL)
+    AS start_both_missing,
+
+  COUNTIF(start_station_name IS NULL AND start_station_id IS NOT NULL)
+    AS start_name_missing,
+
+  COUNTIF(start_station_name IS NOT NULL AND start_station_id IS NULL)
+    AS start_id_missing,
+
+  COUNTIF(end_station_name IS NULL AND end_station_id IS NULL)
+    AS end_both_missing,
+
+  COUNTIF(end_station_name IS NULL AND end_station_id IS NOT NULL)
+    AS end_name_missing,
+
+  COUNTIF(end_station_name IS NOT NULL AND end_station_id IS NULL)
+    AS end_id_missing
+
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`;
