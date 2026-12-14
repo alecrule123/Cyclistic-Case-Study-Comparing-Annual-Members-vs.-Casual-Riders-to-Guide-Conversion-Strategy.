@@ -1154,3 +1154,466 @@ GROUP BY
 ORDER BY
   start_station_id,
   start_station_name;
+
+-- =====================================================
+-- 8.5 Verify Record Count After Starting Station Standardization
+-- =====================================================
+
+-- Confirm starting station name standardization did not add or remove records.
+
+WITH record_counts AS (
+  SELECT
+    (SELECT
+      COUNT(*)
+    FROM
+      `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_validated`
+    ) AS before_count,
+
+    (SELECT
+      COUNT(*)
+    FROM
+      `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_standardized`
+    ) AS after_count
+)
+
+SELECT
+  before_count,
+  after_count,
+  after_count - before_count AS record_difference
+FROM
+  record_counts;
+
+-- =====================================================
+-- 9.1 Identify Inconsistent Ending Station ID and Name Pairings
+-- =====================================================
+
+-- Identify station IDs associated with more than one station name.
+-- Include occurrence counts and average coordinates for investigation.
+
+SELECT
+  end_station_id,
+  end_station_name,
+  COUNT(*) AS occurrences,
+  AVG(end_lat) AS end_lat,
+  AVG(end_lng) AS end_lng
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_standardized`
+WHERE
+  end_station_id IS NOT NULL
+  AND end_station_name IS NOT NULL
+GROUP BY
+  end_station_id,
+  end_station_name
+HAVING
+  end_station_id IN (
+    SELECT
+      end_station_id
+    FROM
+      `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_standardized`
+    WHERE
+      end_station_id IS NOT NULL
+      AND end_station_name IS NOT NULL
+    GROUP BY
+      end_station_id
+    HAVING
+      COUNT(DISTINCT end_station_name) > 1
+  )
+ORDER BY
+  end_station_id,
+  occurrences DESC;
+
+
+-- =====================================================
+-- 9.2 Compare Ending Station Name Variations
+-- =====================================================
+
+-- Compare occurrence counts, average coordinates, and date ranges
+-- for ending station IDs associated with multiple names.
+
+SELECT
+  end_station_id,
+  end_station_name,
+  COUNT(*) AS occurrences,
+  AVG(end_lat) AS average_end_lat,
+  AVG(end_lng) AS average_end_lng,
+  MIN(ended_at) AS first_used,
+  MAX(ended_at) AS last_used
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_standardized`
+WHERE
+  end_station_id IS NOT NULL
+  AND end_station_name IS NOT NULL
+  AND end_station_id IN (
+    SELECT
+      end_station_id
+    FROM
+      `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_standardized`
+    WHERE
+      end_station_id IS NOT NULL
+      AND end_station_name IS NOT NULL
+    GROUP BY
+      end_station_id
+    HAVING
+      COUNT(DISTINCT end_station_name) > 1
+  )
+GROUP BY
+  end_station_id,
+  end_station_name
+ORDER BY
+  end_station_id,
+  occurrences DESC;
+
+
+-- =====================================================
+-- 9.3 Standardize Ending Station Names
+-- =====================================================
+
+-- Standardize approved ending station names using station IDs.
+-- Preserve previously investigated exceptions and distinct locations.
+-- Create a new table containing both standardized starting and ending station names.
+
+CREATE OR REPLACE TABLE
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_fully_standardized` AS
+
+SELECT
+  * REPLACE (
+    CASE
+      WHEN end_station_id = 'CHI00226'
+        THEN 'Wilton Ave & Diversey Pkwy'
+
+      WHEN end_station_id = 'CHI00295'
+        THEN 'Wells St & Ohio St'
+
+      WHEN end_station_id = 'CHI00299'
+        THEN 'Kingsbury St & Kinzie St'
+
+      WHEN end_station_id = 'CHI00382'
+        THEN 'Southport Ave & Diversey Pkwy'
+
+      WHEN end_station_id = 'CHI00438'
+        THEN 'Dearborn St & Adams St'
+
+      WHEN end_station_id = 'CHI00472'
+        THEN 'Leavitt St & Argyle'
+
+      WHEN end_station_id = 'CHI00511'
+        THEN 'Stony Island Ave & 57th St'
+
+      WHEN end_station_id = 'CHI00624'
+        THEN 'Damen Ave & Coulter St'
+
+      WHEN end_station_id = 'CHI00632'
+        THEN 'North Branch St & Haines St'
+
+      WHEN end_station_id = 'CHI00752'
+        THEN 'Sheridan Rd & Loyola Ave'
+
+      WHEN end_station_id = 'CHI00798'
+        AND end_station_name = 'Orrington & Clark'
+        THEN 'Orrington Ave & Clark St'
+
+      WHEN end_station_id = 'CHI00806'
+        THEN 'W Washington Blvd & N Peoria St'
+
+      WHEN end_station_id = 'CHI00808'
+        THEN 'N Carpenter St & W Lake St'
+
+      WHEN end_station_id = 'CHI00816'
+        THEN 'Hubbard St Depot'
+
+      WHEN end_station_id = 'CHI00822'
+        THEN 'Ping Tom Park East'
+
+      WHEN end_station_id = 'CHI00825'
+        THEN 'Ada St & 113th Pl'
+
+      WHEN end_station_id = 'CHI00833'
+        THEN 'N Paulina St & Lincoln Ave'
+
+      WHEN end_station_id = 'CHI00834'
+        THEN 'N Southport Ave & W Newport Ave'
+
+      WHEN end_station_id = 'CHI00836'
+        THEN 'W Armitage Ave & N Sheffield Ave'
+
+      WHEN end_station_id = 'CHI00878'
+        THEN 'Morgan St & Lake St'
+
+      WHEN end_station_id = 'CHI00882'
+        THEN 'N Damen Ave & W Chicago Ave'
+
+      WHEN end_station_id = 'CHI00943'
+        THEN 'N Whipple St & Irving Park Rd'
+
+      WHEN end_station_id = 'CHI01665'
+        THEN 'Hastings St Depot'
+
+      WHEN end_station_id = 'CHI01744'
+        THEN 'St Clair St & Erie St'
+
+      WHEN end_station_id = 'CHI01755'
+        THEN 'Kostner Ave & 87th St'
+
+      WHEN end_station_id = 'CHI01757'
+        THEN 'Springfield Ave & 80th St'
+
+      WHEN end_station_id = 'CHI01783'
+        THEN 'Meade Ave & Belmont Ave'
+
+      WHEN end_station_id = 'CHI01797'
+        THEN 'St Louis St & 71st St'
+
+      WHEN end_station_id = 'CHI01837'
+        THEN 'Lincoln Ave & Roscoe St'
+
+      WHEN end_station_id = 'CHI01851'
+        THEN 'St Louis Ave & 59th St'
+
+      WHEN end_station_id = 'CHI01859'
+        THEN 'Kolin Ave & 26th St'
+
+      WHEN end_station_id = 'CHI01988'
+        THEN 'Green St & Randolph St'
+
+      WHEN end_station_id = 'CHI02022'
+        THEN 'Bissell St & Armitage Ave'
+
+      WHEN end_station_id = 'CHI02025'
+        THEN 'Michigan Ave & 9th St'
+
+      WHEN end_station_id = 'CHI02044'
+        THEN 'Robert Crown Community Center'
+
+      WHEN end_station_id = 'CHI02046'
+        THEN 'Divvy Stations Warehouse'
+
+      WHEN end_station_id = 'CHI02052'
+        THEN 'Wilton Ave & Diversey Pkwy'
+
+      WHEN end_station_id = 'CHI02086'
+        THEN 'Richmond St & Bloomingdale Ave'
+
+      WHEN end_station_id = 'CHI02094'
+        THEN 'Rockwell/Irving Park'
+
+      WHEN end_station_id = 'CHI02101'
+        THEN "Riley O'Neil Memorial Station at City Hall"
+
+      WHEN end_station_id = 'CHI02170'
+        THEN 'Kenwood Ave & 57th St'
+
+      WHEN end_station_id = 'CHI02173'
+        THEN 'Clark St & Madison St'
+
+      WHEN end_station_id = 'CHI02175'
+        THEN 'Dearborn St & Adams St'
+
+      WHEN end_station_id = 'CHI02197'
+        AND end_station_name = 'Cottage Grove Ave & 115th St'
+        THEN 'Front Ave & 115th St'
+
+      WHEN end_station_id = 'CHI02365'
+        THEN 'North Ave Beach Pedestrian Bridge'
+
+      WHEN end_station_id = 'CHI02366'
+        THEN 'North Ave Beach'
+
+      WHEN end_station_id = 'CHI02412'
+        THEN 'Damen Ave & Rogers St'
+
+      ELSE end_station_name
+    END AS end_station_name
+  )
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_standardized`;
+
+
+-- =====================================================
+-- 9.4 Verify Ending Station Name Standardization
+-- =====================================================
+
+-- Check whether any targeted ending station name variations remain.
+
+SELECT
+  end_station_id,
+  end_station_name,
+  COUNT(*) AS remaining_records
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_fully_standardized`
+WHERE
+  (end_station_id = 'CHI00226'
+    AND end_station_name = '[Archived] Wilton Ave & Diversey Pkwy')
+
+  OR (end_station_id = 'CHI00295'
+    AND end_station_name != 'Wells St & Ohio St')
+
+  OR (end_station_id = 'CHI00299'
+    AND end_station_name != 'Kingsbury St & Kinzie St')
+
+  OR (end_station_id = 'CHI00382'
+    AND end_station_name != 'Southport Ave & Diversey Pkwy')
+
+  OR (end_station_id = 'CHI00438'
+    AND end_station_name != 'Dearborn St & Adams St')
+
+  OR (end_station_id = 'CHI00472'
+    AND end_station_name != 'Leavitt St & Argyle')
+
+  OR (end_station_id = 'CHI00511'
+    AND end_station_name != 'Stony Island Ave & 57th St')
+
+  OR (end_station_id = 'CHI00624'
+    AND end_station_name != 'Damen Ave & Coulter St')
+
+  OR (end_station_id = 'CHI00632'
+    AND end_station_name != 'North Branch St & Haines St')
+
+  OR (end_station_id = 'CHI00752'
+    AND end_station_name != 'Sheridan Rd & Loyola Ave')
+
+  OR (end_station_id = 'CHI00798'
+    AND end_station_name = 'Orrington & Clark')
+
+  OR (end_station_id = 'CHI00806'
+    AND end_station_name != 'W Washington Blvd & N Peoria St')
+
+  OR (end_station_id = 'CHI00808'
+    AND end_station_name != 'N Carpenter St & W Lake St')
+
+  OR (end_station_id = 'CHI00816'
+    AND end_station_name != 'Hubbard St Depot')
+
+  OR (end_station_id = 'CHI00822'
+    AND end_station_name != 'Ping Tom Park East')
+
+  OR (end_station_id = 'CHI00825'
+    AND end_station_name != 'Ada St & 113th Pl')
+
+  OR (end_station_id = 'CHI00833'
+    AND end_station_name != 'N Paulina St & Lincoln Ave')
+
+  OR (end_station_id = 'CHI00834'
+    AND end_station_name != 'N Southport Ave & W Newport Ave')
+
+  OR (end_station_id = 'CHI00836'
+    AND end_station_name != 'W Armitage Ave & N Sheffield Ave')
+
+  OR (end_station_id = 'CHI00878'
+    AND end_station_name != 'Morgan St & Lake St')
+
+  OR (end_station_id = 'CHI00882'
+    AND end_station_name != 'N Damen Ave & W Chicago Ave')
+
+  OR (end_station_id = 'CHI00943'
+    AND end_station_name != 'N Whipple St & Irving Park Rd')
+
+  OR (end_station_id = 'CHI01665'
+    AND end_station_name != 'Hastings St Depot')
+
+  OR (end_station_id = 'CHI01744'
+    AND end_station_name != 'St Clair St & Erie St')
+
+  OR (end_station_id = 'CHI01755'
+    AND end_station_name != 'Kostner Ave & 87th St')
+
+  OR (end_station_id = 'CHI01757'
+    AND end_station_name != 'Springfield Ave & 80th St')
+
+  OR (end_station_id = 'CHI01783'
+    AND end_station_name != 'Meade Ave & Belmont Ave')
+
+  OR (end_station_id = 'CHI01797'
+    AND end_station_name != 'St Louis St & 71st St')
+
+  OR (end_station_id = 'CHI01837'
+    AND end_station_name != 'Lincoln Ave & Roscoe St')
+
+  OR (end_station_id = 'CHI01851'
+    AND end_station_name != 'St Louis Ave & 59th St')
+
+  OR (end_station_id = 'CHI01859'
+    AND end_station_name != 'Kolin Ave & 26th St')
+
+  OR (end_station_id = 'CHI01988'
+    AND end_station_name != 'Green St & Randolph St')
+
+  OR (end_station_id = 'CHI02022'
+    AND end_station_name != 'Bissell St & Armitage Ave')
+
+  OR (end_station_id = 'CHI02025'
+    AND end_station_name != 'Michigan Ave & 9th St')
+
+  OR (end_station_id = 'CHI02044'
+    AND end_station_name != 'Robert Crown Community Center')
+
+  OR (end_station_id = 'CHI02046'
+    AND end_station_name != 'Divvy Stations Warehouse')
+
+  OR (end_station_id = 'CHI02052'
+    AND end_station_name != 'Wilton Ave & Diversey Pkwy')
+
+  OR (end_station_id = 'CHI02086'
+    AND end_station_name != 'Richmond St & Bloomingdale Ave')
+
+  OR (end_station_id = 'CHI02094'
+    AND end_station_name != 'Rockwell/Irving Park')
+
+  OR (end_station_id = 'CHI02101'
+    AND end_station_name != "Riley O'Neil Memorial Station at City Hall")
+
+  OR (end_station_id = 'CHI02170'
+    AND end_station_name != 'Kenwood Ave & 57th St')
+
+  OR (end_station_id = 'CHI02173'
+    AND end_station_name != 'Clark St & Madison St')
+
+  OR (end_station_id = 'CHI02175'
+    AND end_station_name != 'Dearborn St & Adams St')
+
+  OR (end_station_id = 'CHI02197'
+    AND end_station_name = 'Cottage Grove Ave & 115th St')
+
+  OR (end_station_id = 'CHI02365'
+    AND end_station_name != 'North Ave Beach Pedestrian Bridge')
+
+  OR (end_station_id = 'CHI02366'
+    AND end_station_name != 'North Ave Beach')
+
+  OR (end_station_id = 'CHI02412'
+    AND end_station_name != 'Damen Ave & Rogers St')
+
+GROUP BY
+  end_station_id,
+  end_station_name
+ORDER BY
+  end_station_id,
+  end_station_name;
+
+
+-- =====================================================
+-- 9.5 Verify Record Count After Ending Station Standardization
+-- =====================================================
+
+-- Confirm ending station name standardization did not add or remove records.
+
+WITH record_counts AS (
+  SELECT
+    (SELECT
+      COUNT(*)
+    FROM
+      `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_standardized`
+    ) AS before_count,
+
+    (SELECT
+      COUNT(*)
+    FROM
+      `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_fully_standardized`
+    ) AS after_count
+)
+
+SELECT
+  before_count,
+  after_count,
+  after_count - before_count AS record_difference
+FROM
+  record_counts;
