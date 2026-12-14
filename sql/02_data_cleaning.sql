@@ -819,21 +819,12 @@ ORDER BY
   first_used;
 
 -- =====================================================
--- 8.3 Standardize Confirmed Starting Station Names
+-- 8.3 Standardize Starting Station Names
 -- =====================================================
--- Standardize confirmed outdated, inconsistent, or incorrectly formatted
--- starting station names using one consistent name per station ID.
---
--- NOTE:
--- This query contains only the confirmed mappings so far.
--- Additional mappings from the 107-row investigation must be reviewed
--- and added before this is considered the final standardization query.
---
--- CHI02371 and CHI02372 are intentionally left unchanged because their
--- numbered North Ave Beach Public Rack names may identify individual racks.
---
--- This process does not add or remove records.
--- The original validated dataset remains unchanged.
+
+-- Apply the approved station name corrections.
+-- Use the validated dataset as the source.
+-- Preserve all records and other column values.
 
 CREATE OR REPLACE TABLE
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_standardized` AS
@@ -842,18 +833,72 @@ SELECT
   * REPLACE (
     CASE
       -- Confirmed station name changes
+      WHEN start_station_id = 'CHI00226'
+        THEN 'Wilton Ave & Diversey Pkwy'
+
+      WHEN start_station_id = 'CHI00295'
+        THEN 'Wells St & Ohio St'
+
+      WHEN start_station_id = 'CHI00382'
+        THEN 'Southport Ave & Diversey Pkwy'
+
+      WHEN start_station_id = 'CHI00472'
+        THEN 'Leavitt St & Argyle'
+
       WHEN start_station_id = 'CHI00511'
         THEN 'Stony Island Ave & 57th St'
 
-      WHEN start_station_id = 'CHI01859'
-        THEN 'Kolin Ave & 26th St'
+      WHEN start_station_id = 'CHI00632'
+        THEN 'North Branch St & Haines St'
 
-      WHEN start_station_id = 'CHI02101'
-        THEN 'Riley O''Neil Memorial Station at City Hall'
+      WHEN start_station_id = 'CHI00752'
+        THEN 'Sheridan Rd & Loyola Ave'
+
+      WHEN start_station_id = 'CHI01755'
+        THEN 'Kostner Ave & 87th St'
+
+      WHEN start_station_id = 'CHI01783'
+        THEN 'Meade Ave & Belmont Ave'
+
+      WHEN start_station_id = 'CHI02025'
+        THEN 'Michigan Ave & 9th St'
+
+      WHEN start_station_id = 'CHI02044'
+        THEN 'Robert Crown Community Center'
+
+      WHEN start_station_id = 'CHI02046'
+        THEN 'Divvy Stations Warehouse'
+
+      WHEN start_station_id = 'CHI02086'
+        THEN 'Richmond St & Bloomingdale Ave'
+
+      WHEN start_station_id = 'CHI02173'
+        THEN 'Clark St & Madison St'
+
+      WHEN start_station_id = 'CHI02330'
+        THEN 'Museum Campus Metra Station'
 
       -- Formatting and spelling standardization
+      WHEN start_station_id = 'CHI00299'
+        THEN 'Kingsbury St & Kinzie St'
+
+      WHEN start_station_id = 'CHI00438'
+        THEN 'Dearborn St & Adams St'
+
+      WHEN start_station_id = 'CHI00624'
+        THEN 'Damen Ave & Coulter St'
+
       WHEN start_station_id = 'CHI00825'
         THEN 'Ada St & 113th Pl'
+
+      WHEN start_station_id = 'CHI00833'
+        THEN 'N Paulina St & Lincoln Ave'
+
+      WHEN start_station_id = 'CHI00943'
+        THEN 'N Whipple St & Irving Park Rd'
+
+      WHEN start_station_id = 'CHI01744'
+        THEN 'St Clair St & Erie St'
 
       WHEN start_station_id = 'CHI01797'
         THEN 'St Louis Ave & 71st St'
@@ -861,27 +906,39 @@ SELECT
       WHEN start_station_id = 'CHI01851'
         THEN 'St Louis Ave & 59th St'
 
-      WHEN start_station_id = 'CHI02365'
-        THEN 'North Ave Beach Pedestrian Bridge'
-
-      WHEN start_station_id = 'CHI02366'
-        THEN 'North Ave Beach'
+      WHEN start_station_id = 'CHI01859'
+        THEN 'Kolin Ave & 26th St'
 
       WHEN start_station_id = 'CHI02412'
         THEN 'Damen Ave & Rogers St'
 
       -- Remove extraneous suffixes and labels
-      WHEN start_station_id = 'CHI00299'
-        THEN 'Kingsbury St & Kinzie St'
+      WHEN start_station_id = 'CHI00806'
+        THEN 'W Washington Blvd & N Peoria St'
 
-      WHEN start_station_id = 'CHI00438'
-        THEN 'Dearborn St & Adams St'
+      WHEN start_station_id = 'CHI00808'
+        THEN 'N Carpenter St & W Lake St'
+
+      WHEN start_station_id = 'CHI00816'
+        THEN 'Hubbard St Depot'
+
+      WHEN start_station_id = 'CHI00822'
+        THEN 'Ping Tom Park East'
+
+      WHEN start_station_id = 'CHI00834'
+        THEN 'N Southport Ave & W Newport Ave'
+
+      WHEN start_station_id = 'CHI00836'
+        THEN 'W Armitage Ave & N Sheffield Ave'
 
       WHEN start_station_id = 'CHI00878'
         THEN 'Morgan St & Lake St'
 
-      WHEN start_station_id = 'CHI01744'
-        THEN 'St Clair St & Erie St'
+      WHEN start_station_id = 'CHI00882'
+        THEN 'N Damen Ave & W Chicago Ave'
+
+      WHEN start_station_id = 'CHI01665'
+        THEN 'Hastings St Depot'
 
       WHEN start_station_id = 'CHI01837'
         THEN 'Lincoln Ave & Roscoe St'
@@ -895,17 +952,36 @@ SELECT
       WHEN start_station_id = 'CHI02052'
         THEN 'Wilton Ave & Diversey Pkwy'
 
-      WHEN start_station_id = 'CHI02175'
-        THEN 'Dearborn St & Adams St'
-
-      WHEN start_station_id = 'CHI01665'
-        THEN 'Hastings St Depot'
-
       WHEN start_station_id = 'CHI02094'
         THEN 'Rockwell/Irving Park'
 
+      WHEN start_station_id = 'CHI02101'
+        THEN "Riley O'Neil Memorial Station at City Hall"
+
+      WHEN start_station_id = 'CHI02175'
+        THEN 'Dearborn St & Adams St'
+
+      WHEN start_station_id = 'CHI02365'
+        THEN 'North Ave Beach Pedestrian Bridge'
+
+      WHEN start_station_id = 'CHI02366'
+        THEN 'North Ave Beach'
+
       WHEN start_station_id = 'CHI02428'
         THEN 'Lincolnwood Dr & Central St Overflow Corral'
+
+      -- Correct approved individual station variations
+      WHEN start_station_id = 'CHI01757'
+        THEN 'Springfield Ave & 80th St'
+
+      WHEN start_station_id = 'CHI02170'
+        THEN 'Kenwood Ave & 57th St'
+
+      -- Combine the two Orrington name variations.
+      -- Preserve Dodge Ave & Mulford St as a separate location.
+      WHEN start_station_id = 'CHI00798'
+        AND start_station_name = 'Orrington & Clark'
+        THEN 'Orrington Ave & Clark St'
 
       ELSE start_station_name
     END AS start_station_name
@@ -914,61 +990,167 @@ FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_validated`;
 
 -- =====================================================
--- 8.4 Verify Standardized Starting Station Names
+-- 8.4 Verify Starting Station Name Standardization
 -- =====================================================
 
--- Check whether any starting station IDs still have
--- more than one station name after standardization.
+-- Check whether any of the original station name variations
+-- targeted for standardization remain in the new table.
 
 SELECT
   start_station_id,
-  COUNT(DISTINCT start_station_name) AS distinct_station_names,
-  STRING_AGG(DISTINCT start_station_name, ' | ') AS station_names
+  start_station_name,
+  COUNT(*) AS occurrences
 FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_standardized`
 WHERE
-  start_station_id IS NOT NULL
-  AND start_station_name IS NOT NULL
+  (start_station_id = 'CHI00226'
+    AND start_station_name = '[Archived] Wilton Ave & Diversey Pkwy')
+
+  OR (start_station_id = 'CHI00295'
+    AND start_station_name = 'Dearborn St & Erie St')
+
+  OR (start_station_id = 'CHI00299'
+    AND start_station_name = 'Kingsbury St & Kinzie St 1')
+
+  OR (start_station_id = 'CHI00382'
+    AND start_station_name = 'Greenview Ave & Diversey Pkwy')
+
+  OR (start_station_id = 'CHI00438'
+    AND start_station_name = 'Dearborn St & Adams St 1')
+
+  OR (start_station_id = 'CHI00472'
+    AND start_station_name = 'Leavitt St & Lawrence Ave')
+
+  OR (start_station_id = 'CHI00511'
+    AND start_station_name = 'Lake Park Ave & 56th St')
+
+  OR (start_station_id = 'CHI00624'
+    AND start_station_name = 'Damen Ave/Coulter St')
+
+  OR (start_station_id = 'CHI00632'
+    AND start_station_name = 'Halsted St & North Branch St')
+
+  OR (start_station_id = 'CHI00752'
+    AND start_station_name = 'Sheridan Rd & Arthur Ave')
+
+  OR (start_station_id = 'CHI00798'
+    AND start_station_name = 'Orrington & Clark')
+
+  OR (start_station_id = 'CHI00806'
+    AND start_station_name = 'Washington Blvd & Peoria St Public Rack')
+
+  OR (start_station_id = 'CHI00808'
+    AND start_station_name = 'Carpenter St & Lake St Public Rack')
+
+  OR (start_station_id = 'CHI00816'
+    AND start_station_name = 'Hubbard St Depot Public Rack')
+
+  OR (start_station_id = 'CHI00822'
+    AND start_station_name = 'Ping Tom Park East Public Rack')
+
+  OR (start_station_id = 'CHI00825'
+    AND start_station_name = 'Ada St & 113th Place')
+
+  OR (start_station_id = 'CHI00833'
+    AND start_station_name = 'Paulina St & Lincoln Ave Public Rack')
+
+  OR (start_station_id = 'CHI00834'
+    AND start_station_name = 'Southport Ave & Newport Ave Public Rack')
+
+  OR (start_station_id = 'CHI00836'
+    AND start_station_name = 'Sheffield Ave & Armitage Ave Public Rack')
+
+  OR (start_station_id = 'CHI00878'
+    AND start_station_name = 'Morgan St & Lake St*')
+
+  OR (start_station_id = 'CHI00882'
+    AND start_station_name = 'Damen Ave & Chicago Ave Public Rack')
+
+  OR (start_station_id = 'CHI00943'
+    AND start_station_name = 'Whipple/Irving Park')
+
+  OR (start_station_id = 'CHI01665'
+    AND start_station_name = 'Hastings St Depot Public Rack')
+
+  OR (start_station_id = 'CHI01744'
+    AND start_station_name = 'St. Clair St & Erie St 1')
+
+  OR (start_station_id = 'CHI01755'
+    AND start_station_name IN (
+      'Kildare Ave & 85th St (Kostner Ave & 87th St TEMPORARY)',
+      'Kildare Ave & 85th St',
+      'Kostner & 87th'
+    ))
+
+  OR (start_station_id = 'CHI01757'
+    AND start_station_name = 'Springfield Ave & 81st PL')
+
+  OR (start_station_id = 'CHI01783'
+    AND start_station_name IN (
+      'Marmora Ave & Belmont Ave',
+      'Marmora Ave & Belmont Ave (temporary)'
+    ))
+
+  OR (start_station_id = 'CHI01797'
+    AND start_station_name = 'St. Louis & 71st St')
+
+  OR (start_station_id = 'CHI01837'
+    AND start_station_name = 'Lincoln Ave & Roscoe St*')
+
+  OR (start_station_id = 'CHI01851'
+    AND start_station_name = 'St. Louis Ave & 59th St')
+
+  OR (start_station_id = 'CHI01859'
+    AND start_station_name = 'Kildare Ave & 26th St')
+
+  OR (start_station_id = 'CHI01988'
+    AND start_station_name = 'Green St & Randolph St*')
+
+  OR (start_station_id = 'CHI02022'
+    AND start_station_name = 'Bissell St & Armitage Ave*')
+
+  OR (start_station_id = 'CHI02025'
+    AND start_station_name = 'Michigan Ave & 11th St')
+
+  OR (start_station_id = 'CHI02044'
+    AND start_station_name = 'Dodge Ave & Main St')
+
+  OR (start_station_id = 'CHI02046'
+    AND start_station_name = 'SCOOTERS CLASSIC - 2132 W Hubbard ST')
+
+  OR (start_station_id = 'CHI02052'
+    AND start_station_name = 'Wilton Ave & Diversey Pkwy*')
+
+  OR (start_station_id = 'CHI02086'
+    AND start_station_name = 'Francisco Ave & Bloomingdale Ave')
+
+  OR (start_station_id = 'CHI02094'
+    AND start_station_name = 'Rockwell/Irving Park Corral')
+
+  OR (start_station_id = 'CHI02101'
+    AND start_station_name = 'LaSalle St & Washington St')
+
+  OR (start_station_id = 'CHI02170'
+    AND start_station_name = 'Lake Park Ave & 56th St (temp location)')
+
+  OR (start_station_id = 'CHI02173'
+    AND start_station_name = 'Clark St & Washington St')
+
+  OR (start_station_id = 'CHI02175'
+    AND start_station_name = 'Dearborn St & Adams St 2')
+
+  OR (start_station_id = 'CHI02330'
+    AND start_station_name = '11th St Ped Bridge')
+
+  OR (start_station_id = 'CHI02412'
+    AND start_station_name = 'Damen Ave & Rodgers St')
+
+  OR (start_station_id = 'CHI02428'
+    AND start_station_name = 'Lincolnwood Dr & Central St Overflow Ebike Corral')
+
 GROUP BY
-  start_station_id
-HAVING
-  COUNT(DISTINCT start_station_name) > 1
-ORDER BY
-  distinct_station_names DESC,
-  start_station_id;
-
--- =====================================================
--- 8.5 Verify Record Count After Standardization
--- =====================================================
-
--- Confirm that station name standardization did not
--- add or remove any records.
-
-SELECT
-  COUNT(*) AS standardized_record_count
-FROM
-  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_standardized`;
-
--- =====================================================
--- 8.6 Verify Starting Station Name Consistency
--- =====================================================
-
--- Check whether any starting station IDs still have
--- more than one station name after standardization.
-
-SELECT
   start_station_id,
-  COUNT(DISTINCT start_station_name) AS distinct_station_names,
-  STRING_AGG(DISTINCT start_station_name, ' | ') AS station_names
-FROM
-  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_standardized`
-WHERE
-  start_station_id IS NOT NULL
-  AND start_station_name IS NOT NULL
-GROUP BY
-  start_station_id
-HAVING
-  COUNT(DISTINCT start_station_name) > 1
+  start_station_name
 ORDER BY
-  distinct_station_names DESC,
-  start_station_id;
+  start_station_id,
+  start_station_name;
