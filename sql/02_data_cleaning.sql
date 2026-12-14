@@ -616,6 +616,126 @@ FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_trimmed`;
 
 -- =====================================================
+-- 5.3 Check Usability of Records with Missing Station Information
+-- =====================================================
+
+-- Check whether records with missing station information
+-- still contain the fields needed for the primary analysis.
+
+SELECT
+  COUNT(*) AS total_records,
+
+  COUNTIF(
+    start_station_name IS NULL
+    OR start_station_id IS NULL
+    OR end_station_name IS NULL
+    OR end_station_id IS NULL
+  ) AS records_with_missing_station_information,
+
+  COUNTIF(
+    (
+      start_station_name IS NULL
+      OR start_station_id IS NULL
+      OR end_station_name IS NULL
+      OR end_station_id IS NULL
+    )
+    AND started_at IS NOT NULL
+    AND ended_at IS NOT NULL
+  ) AS records_with_missing_station_information_and_valid_timestamps,
+
+  COUNTIF(
+    (
+      start_station_name IS NULL
+      OR start_station_id IS NULL
+      OR end_station_name IS NULL
+      OR end_station_id IS NULL
+    )
+    AND started_at IS NOT NULL
+    AND ended_at IS NOT NULL
+    AND member_casual IS NOT NULL
+  ) AS records_also_with_valid_rider_category
+
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_fully_standardized`;
+
+-- =====================================================
+-- 5.4 Investigate Records with Missing Ending Coordinates
+-- =====================================================
+
+-- Check whether records with missing ending coordinates
+-- retain ending station information and primary analysis fields.
+
+SELECT
+  COUNT(*) AS total_records,
+
+  COUNTIF(
+    end_lat IS NULL
+    OR end_lng IS NULL
+  ) AS records_with_missing_ending_coordinates,
+
+  COUNTIF(
+    end_lat IS NULL
+    AND end_lng IS NULL
+  ) AS records_missing_both_coordinates,
+
+  COUNTIF(
+    (end_lat IS NULL OR end_lng IS NULL)
+    AND end_station_name IS NOT NULL
+    AND end_station_id IS NOT NULL
+  ) AS records_with_ending_station_information,
+
+  COUNTIF(
+    (end_lat IS NULL OR end_lng IS NULL)
+    AND started_at IS NOT NULL
+    AND ended_at IS NOT NULL
+    AND member_casual IS NOT NULL
+  ) AS records_with_primary_analysis_fields
+
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_fully_standardized`;
+
+-- =====================================================
+-- 5.5 Final Missing Value Verification
+-- =====================================================
+
+-- Count NULL values in every column of the final standardized dataset.
+
+SELECT
+  COUNTIF(end_lat IS NULL) AS missing_end_lat,
+  COUNTIF(end_lng IS NULL) AS missing_end_lng,
+  COUNTIF(end_station_id IS NULL) AS missing_end_station_id,
+  COUNTIF(end_station_name IS NULL) AS missing_end_station_name,
+  COUNTIF(ended_at IS NULL) AS missing_ended_at,
+  COUNTIF(member_casual IS NULL) AS missing_member_casual,
+  COUNTIF(ride_id IS NULL) AS missing_ride_id,
+  COUNTIF(rideable_type IS NULL) AS missing_rideable_type,
+  COUNTIF(start_lat IS NULL) AS missing_start_lat,
+  COUNTIF(start_lng IS NULL) AS missing_start_lng,
+  COUNTIF(start_station_id IS NULL) AS missing_start_station_id,
+  COUNTIF(start_station_name IS NULL) AS missing_start_station_name,
+  COUNTIF(started_at IS NULL) AS missing_started_at
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_fully_standardized`;
+
+-- =====================================================
+-- 5.6 Count Unique Records with Missing Values
+-- =====================================================
+
+-- Count each record only once, even if multiple columns contain NULL values.
+
+SELECT
+  COUNTIF(
+    end_lat IS NULL
+    OR end_lng IS NULL
+    OR end_station_id IS NULL
+    OR end_station_name IS NULL
+    OR start_station_id IS NULL
+    OR start_station_name IS NULL
+  ) AS records_with_missing_values
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_fully_standardized`;
+
+-- =====================================================
 -- 6.1 Identify Invalid Timestamps
 -- =====================================================
 
