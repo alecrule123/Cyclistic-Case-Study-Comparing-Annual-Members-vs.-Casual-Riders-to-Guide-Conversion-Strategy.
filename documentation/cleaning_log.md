@@ -47,18 +47,17 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
    - Verified the cleaning process by checking all four station columns again.
    - Confirmed no leading or trailing spaces remained in any of the four columns.
 5. Identified and investigated missing values.
-   - Inspected all 13 columns for NULL values and counted missing records.
-   - Missing values identified:
-     - `start_station_name`: 1,305,589
-     - `start_station_id`: 1,305,589
-     - `end_station_name`: 1,371,505
-     - `end_station_id`: 1,371,666
-     - `end_lat`: 5,169
-     - `end_lng`: 5,169
+   - Inspected all 13 columns for NULL values and counted missing values by column.
    - Compared missing station names and IDs to determine whether missing values occurred together.
-   - Confirmed all 1,305,589 records with missing starting station information were missing both the name and ID.
-   - Found 1,371,505 records with both ending station fields missing and 161 records with a missing ending station ID but an available station name.
-   - Retained these records because the missing station information does not prevent the primary ride-duration and rider-type analyses.
+   - Confirmed missing starting station names and IDs occurred together.
+   - Identified records with missing ending station names, IDs, and coordinates.
+   - Compared records with missing station information against required analysis fields.
+   - Confirmed all 2,117,709 records with missing station information still contained valid timestamps and rider categories.
+   - Investigated all 5,169 records with missing ending coordinates and confirmed they also lacked ending station information but retained the fields needed for primary analysis.
+   - Ran a final NULL check across all 13 columns in the fully standardized dataset.
+   - Counted unique records containing at least one NULL value, identifying 2,117,709 affected records.
+   - Retained all records with missing values because the missing information does not prevent the primary ride-duration and rider-type analyses.
+   - No records were removed due to missing values.
 6. Identified and excluded records with invalid timestamps.
    - Identified 249 records where `ended_at` occurred before `started_at`.
    - Determined these records could not provide reliable ride-duration measurements.
