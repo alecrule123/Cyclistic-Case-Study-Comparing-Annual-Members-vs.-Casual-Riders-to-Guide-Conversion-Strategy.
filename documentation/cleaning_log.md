@@ -72,6 +72,21 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
    - Confirmed `rideable_type` contained only `electric_bike` and `classic_bike`, accounting for all 6,386,033 records.
    - Found no unexpected or inconsistent category values.
    - No cleaning was necessary.
+
+8. Investigated and standardized starting station names.
+   - Identified 107 station name variations across 52 starting station IDs.
+   - Compared station names, coordinates, occurrence counts, and date ranges to investigate inconsistencies.
+   - Compared station information against the 2026 City of Chicago Divvy Bicycle Stations dataset
+   - Confirmed Street Spellings with Chicago.gov Street Guide
+   - Standardized approved station names, including spelling differences, formatting inconsistencies, temporary locations, and station name changes.
+   - Preserved meaningful distinctions and investigated exceptions where station IDs were associated with different physical locations.
+   - Created a new standardized table named `cyclistic_trips_standardized` using `cyclistic_trips_validated` as the source, leaving the original validated dataset unchanged.
+   - Verified that all targeted station name variations were successfully standardized.
+   - Documented exceptions:
+     - `CHI00798`: Preserved Dodge Ave & Mulford St separately from Orrington Ave & Clark St because they represent different locations.
+     - `CHI01222`: Preserved Evanston Civic Center and Dempster CTA as separate locations.
+     - `CHI02331`: Retained the single Hastings Test Station record without modification.
+     - `CHI02371` and `CHI02372`: Preserved numbered public rack names because the numbers may identify distinct physical racks.
                     
 ---
 
