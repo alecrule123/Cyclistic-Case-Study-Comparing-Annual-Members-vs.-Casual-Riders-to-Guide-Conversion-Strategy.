@@ -53,11 +53,20 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
    - Identified records with missing ending station names, IDs, and coordinates.
    - Compared records with missing station information against required analysis fields.
    - Confirmed all 2,117,709 records with missing station information still contained valid timestamps and rider categories.
-   - Investigated all 5,169 records with missing ending coordinates and confirmed they also lacked ending station information but retained the fields needed for primary analysis.
+   - Investigated all 5,169 records with missing ending coordinates and confirmed they also lacked ending station information but retained the fields needed for primary
+   - analysis.
    - Ran a final NULL check across all 13 columns in the fully standardized dataset.
    - Counted unique records containing at least one NULL value, identifying 2,117,709 affected records.
    - Retained all records with missing values because the missing information does not prevent the primary ride-duration and rider-type analyses.
    - No records were removed due to missing values.
+   - During a later review of data quality, revisited missing station information to determine whether missing values could be recovered using existing station name and ID relationships.
+   - Investigated 161 records with missing ending station IDs.
+   - Identified 86 distinct ending station names and confirmed each corresponded to exactly one known ending station ID.
+   - Filled all 161 missing ending station IDs using the verified station name-to-ID matches.
+   - Created a new table named `cyclistic_trips_final`, preserving the previous fully standardized dataset.
+   - Verified that 161 ending station IDs were recovered and 1,371,444 missing ending station IDs remained.
+   - Verified that the correction did not change the total record count of 6,386,033.
+   - Recalculated the number of unique records containing at least one NULL value, reducing the count from 2,117,709 to 2,117,581.
 6. Identified and excluded records with invalid timestamps.
    - Identified 249 records where `ended_at` occurred before `started_at`.
    - Determined these records could not provide reliable ride-duration measurements.
