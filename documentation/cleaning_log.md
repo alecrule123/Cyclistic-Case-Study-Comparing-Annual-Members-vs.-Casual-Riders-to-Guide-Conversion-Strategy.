@@ -26,8 +26,9 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
 
 1. Imported the 12 monthly CSV datasets into BigQuery.
     - Used automatic schema detection during each import.
-2. Queried INFORMATION_SCHEMA.COLUMNS to inspect column names and data types; compared schemas to identify inconsistencies between tables and any potentially incorrect schemas.
-    - Identified `ride_id` having two months (October and November 2026) listed as INT rather than STRING data type
+2. Queried `INFORMATION_SCHEMA.COLUMNS` to inspect column names and data types; compared schemas to identify inconsistencies between tables and any potentially incorrect data types.
+   - Identified `ride_id` as having an inconsistent data type in October and November 2026, where it was imported as INT instead of STRING.
+   - Converted `ride_id` to STRING for October and November 2026 using `CAST()` when creating the combined dataset, ensuring consistent data types across all 12 months.
 3. Identified and removed duplicate records.
    - Identified 35 duplicate ride IDs, each appearing twice.
    - Inspected all 70 associated records and confirmed they were identical.
