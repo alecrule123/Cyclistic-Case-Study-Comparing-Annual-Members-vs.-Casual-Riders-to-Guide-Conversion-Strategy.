@@ -115,7 +115,7 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
 | Duplicate records identified and removed | 35 |
 | Records with missing values identified | TBD |
 | Records with missing values removed | TBD |
-| Invalid records identified and removed | TBD |
+| Invalid records identified and removed | 249 |
 
 ---
 
