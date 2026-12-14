@@ -741,7 +741,7 @@ FROM
 
 -- Revisited missing station information to determine whether
 -- missing ending station IDs could be recovered using existing
--- station name and ID relationships.
+-- station name and ID relationships (Completed after Step 9).
 
 
 -- =====================================================
