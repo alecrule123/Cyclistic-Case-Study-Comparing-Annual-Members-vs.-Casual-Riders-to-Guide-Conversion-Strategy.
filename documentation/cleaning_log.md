@@ -87,7 +87,21 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
      - `CHI01222`: Preserved Evanston Civic Center and Dempster CTA as separate locations.
      - `CHI02331`: Retained the single Hastings Test Station record without modification.
      - `CHI02371` and `CHI02372`: Preserved numbered public rack names because the numbers may identify distinct physical racks.
-                    
+
+9. Investigated and standardized ending station names.
+   - Identified 105 ending station name variations across 51 ending station IDs.
+   - Compared occurrence counts, average coordinates, and date ranges to investigate inconsistencies.
+   - Used the same investigation process as the starting station analysis to evaluate potential naming differences and distinct locations.
+   - Standardized approved ending station names, including spelling differences, formatting inconsistencies, temporary locations, and station name changes.
+   - Used the previously standardized starting station names as a reference to maintain consistency between starting and ending station records.
+   - Created a new table named `cyclistic_trips_fully_standardized` using `cyclistic_trips_standardized` as the source, preserving the previous dataset.
+   - Verified that none of the targeted ending station name variations remained after standardization.
+   - Documented exceptions:
+     - `CHI00798`: Standardized `Orrington & Clark` to `Orrington Ave & Clark St`. Kept `Dodge Ave & Mulford St` unchanged because the two names represent different physical locations associated with the same station ID.
+     - `CHI01222`: Kept `Evanston Civic Center` and `Dempster CTA` as separate station names because they represent different locations rather than naming variations.
+     - `CHI02197`: Changed the single `Cottage Grove Ave & 115th St` record to `Front Ave & 115th St` to match the selected standardized station name.
+     - `CHI02331`: Kept the single `Hastings Test Station` record unchanged rather than assigning it another station name without sufficient evidence.
+     - `CHI02371` and `CHI02372`: Kept the numbered public rack names unchanged because the rack numbers may distinguish separate physical locations.                  
 ---
 
 ## 4. Data Quality Summary
