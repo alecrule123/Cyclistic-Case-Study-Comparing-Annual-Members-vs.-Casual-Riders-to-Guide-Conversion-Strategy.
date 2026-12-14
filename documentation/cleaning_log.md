@@ -59,7 +59,7 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
    - Counted unique records containing at least one NULL value, identifying 2,117,709 affected records.
    - Retained all records with missing values because the missing information does not prevent the primary ride-duration and rider-type analyses.
    - No records were removed due to missing values.
-   - During a later review of data quality, revisited missing station information to determine whether missing values could be recovered using existing station name and ID relationships.
+   - During a later review of data quality (after step 9), revisited missing station information to determine whether missing values could be recovered using existing station name and ID relationships.
    - Investigated 161 records with missing ending station IDs.
    - Identified 86 distinct ending station names and confirmed each corresponded to exactly one known ending station ID.
    - Filled all 161 missing ending station IDs using the verified station name-to-ID matches.
