@@ -736,6 +736,149 @@ FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_fully_standardized`;
 
 -- =====================================================
+-- Later Follow-Up Review of Missing Station Information
+-- =====================================================
+
+-- Revisited missing station information to determine whether
+-- missing ending station IDs could be recovered using existing
+-- station name and ID relationships.
+
+
+-- =====================================================
+-- 5.7 Investigate Missing Ending Station IDs
+-- =====================================================
+
+-- Check whether ending station names with missing IDs
+-- consistently correspond to one known station ID.
+
+WITH station_id_lookup AS (
+  SELECT
+    end_station_name,
+    COUNT(DISTINCT end_station_id) AS known_id_count,
+    STRING_AGG(DISTINCT end_station_id, ', ') AS known_station_ids
+  FROM
+    `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_fully_standardized`
+  WHERE
+    end_station_name IS NOT NULL
+    AND end_station_id IS NOT NULL
+  GROUP BY
+    end_station_name
+),
+
+missing_ids AS (
+  SELECT
+    end_station_name,
+    COUNT(*) AS missing_id_records
+  FROM
+    `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_fully_standardized`
+  WHERE
+    end_station_name IS NOT NULL
+    AND end_station_id IS NULL
+  GROUP BY
+    end_station_name
+)
+
+SELECT
+  missing_ids.end_station_name,
+  missing_ids.missing_id_records,
+  COALESCE(station_id_lookup.known_id_count, 0) AS known_id_count,
+  station_id_lookup.known_station_ids
+FROM
+  missing_ids
+LEFT JOIN
+  station_id_lookup
+ON
+  missing_ids.end_station_name = station_id_lookup.end_station_name
+ORDER BY
+  missing_ids.missing_id_records DESC;
+
+
+-- =====================================================
+-- 5.8 Fill Missing Ending Station IDs
+-- =====================================================
+
+-- Fill missing ending station IDs using verified station name-to-ID matches.
+-- Only use station names that correspond to exactly one known station ID.
+
+CREATE OR REPLACE TABLE
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final` AS
+
+WITH station_id_lookup AS (
+  SELECT
+    end_station_name,
+    ANY_VALUE(end_station_id) AS known_station_id
+  FROM
+    `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_fully_standardized`
+  WHERE
+    end_station_name IS NOT NULL
+    AND end_station_id IS NOT NULL
+  GROUP BY
+    end_station_name
+  HAVING
+    COUNT(DISTINCT end_station_id) = 1
+)
+
+SELECT
+  trips.* REPLACE (
+    COALESCE(
+      trips.end_station_id,
+      station_id_lookup.known_station_id
+    ) AS end_station_id
+  )
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_fully_standardized` AS trips
+LEFT JOIN
+  station_id_lookup
+ON
+  trips.end_station_name = station_id_lookup.end_station_name
+  AND trips.end_station_id IS NULL;
+
+
+-- =====================================================
+-- 5.9 Verify Recovered Ending Station IDs
+-- =====================================================
+
+-- Confirm the missing ending station IDs were filled.
+
+SELECT
+  COUNTIF(end_station_id IS NULL) AS remaining_missing_ending_ids,
+  COUNTIF(end_station_name IS NOT NULL AND end_station_id IS NOT NULL) AS records_with_both_ending_fields
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`;
+
+
+-- =====================================================
+-- 5.10 Verify Record Count After Recovering Ending Station IDs
+-- =====================================================
+
+-- Confirm filling missing ending station IDs did not change the record count.
+
+SELECT
+  COUNT(*) AS final_record_count
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`;
+
+
+-- =====================================================
+-- 5.11 Final Unique Record Count with Missing Values
+-- =====================================================
+
+-- Count records containing at least one NULL value
+-- after recovering the missing ending station IDs.
+
+SELECT
+  COUNTIF(
+    start_station_name IS NULL
+    OR start_station_id IS NULL
+    OR end_station_name IS NULL
+    OR end_station_id IS NULL
+    OR end_lat IS NULL
+    OR end_lng IS NULL
+  ) AS records_with_missing_values
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`;
+
+-- =====================================================
 -- 6.1 Identify Invalid Timestamps
 -- =====================================================
 
