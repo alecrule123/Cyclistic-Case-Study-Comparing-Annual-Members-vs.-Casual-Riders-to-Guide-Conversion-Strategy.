@@ -109,7 +109,7 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
      - `CHI02197`: Changed the single `Cottage Grove Ave & 115th St` record to `Front Ave & 115th St` to match the selected standardized station name.
      - `CHI02331`: Kept the single `Hastings Test Station` record unchanged rather than assigning it another station name without sufficient evidence.
      - `CHI02371` and `CHI02372`: Kept the numbered public rack names unchanged because the rack numbers may distinguish separate physical locations.
-10\. Completed additional data quality checks.
+10. Completed additional data quality checks.
    - Inspected all seven STRING columns for empty strings.
      - Checked `ride_id`, `rideable_type`, `member_casual`, `start_station_id`, `start_station_name`, `end_station_id`, and `end_station_name`.
      - Confirmed that no empty strings were present in any of the seven columns.
