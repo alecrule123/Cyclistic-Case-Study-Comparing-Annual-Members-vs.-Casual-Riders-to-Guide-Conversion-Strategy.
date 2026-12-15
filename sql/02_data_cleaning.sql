@@ -1880,3 +1880,171 @@ SELECT
   after_count - before_count AS record_difference
 FROM
   record_counts;
+
+-- =====================================================
+-- 10.1 Identify Empty Strings in Text Columns
+-- =====================================================
+
+-- Count empty strings in all seven STRING columns.
+
+SELECT
+  COUNTIF(ride_id = '') AS empty_ride_id,
+  COUNTIF(rideable_type = '') AS empty_rideable_type,
+  COUNTIF(member_casual = '') AS empty_member_casual,
+  COUNTIF(start_station_id = '') AS empty_start_station_id,
+  COUNTIF(start_station_name = '') AS empty_start_station_name,
+  COUNTIF(end_station_id = '') AS empty_end_station_id,
+  COUNTIF(end_station_name = '') AS empty_end_station_name
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`;
+
+
+-- =====================================================
+-- 10.2 Identify Zero and Unusually Long Ride Durations
+-- =====================================================
+
+-- Examine ride durations in seconds to identify
+-- zero-duration rides and unusually long rides.
+
+SELECT
+  COUNT(*) AS total_records,
+  COUNTIF(
+    TIMESTAMP_DIFF(ended_at, started_at, SECOND) = 0
+  ) AS zero_duration_rides,
+  MIN(
+    TIMESTAMP_DIFF(ended_at, started_at, SECOND)
+  ) AS shortest_ride_seconds,
+  MAX(
+    TIMESTAMP_DIFF(ended_at, started_at, SECOND)
+  ) AS longest_ride_seconds,
+  AVG(
+    TIMESTAMP_DIFF(ended_at, started_at, SECOND)
+  ) AS average_ride_seconds
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`;
+
+
+-- =====================================================
+-- 10.2.2 Verify Longest Ride Durations
+-- =====================================================
+
+-- Display the 20 longest ride durations.
+
+SELECT
+  ride_id,
+  started_at,
+  ended_at,
+  TIMESTAMP_DIFF(ended_at, started_at, SECOND) AS ride_duration_seconds
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+WHERE
+  ended_at IS NOT NULL
+  AND started_at IS NOT NULL
+ORDER BY
+  ride_duration_seconds DESC
+LIMIT 20;
+
+
+-- =====================================================
+-- 10.2.3 Examine Rides Over 24 Hours by Rider and Bike Type
+-- =====================================================
+
+-- Group rides exceeding 24 hours by rider category and bike type.
+
+SELECT
+  member_casual,
+  rideable_type,
+  COUNT(*) AS rides_over_24_hours,
+  AVG(
+    TIMESTAMP_DIFF(ended_at, started_at, SECOND)
+  ) / 3600 AS average_duration_hours,
+  MAX(
+    TIMESTAMP_DIFF(ended_at, started_at, SECOND)
+  ) AS longest_duration_seconds
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+WHERE
+  TIMESTAMP_DIFF(ended_at, started_at, SECOND) > 86400
+GROUP BY
+  member_casual,
+  rideable_type
+ORDER BY
+  member_casual,
+  rideable_type;
+
+
+-- =====================================================
+-- 10.2.4 Examine Rides Over 24 Hours by Duration Range
+-- =====================================================
+
+-- Group rides exceeding 24 hours into duration ranges.
+
+SELECT
+  CASE
+    WHEN TIMESTAMP_DIFF(ended_at, started_at, SECOND) <= 90000
+      THEN '24-25 hours'
+    WHEN TIMESTAMP_DIFF(ended_at, started_at, SECOND) <= 93600
+      THEN '25-26 hours'
+    ELSE 'Over 26 hours'
+  END AS duration_range,
+  COUNT(*) AS ride_count
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+WHERE
+  TIMESTAMP_DIFF(ended_at, started_at, SECOND) > 86400
+GROUP BY
+  duration_range
+ORDER BY
+  duration_range;
+
+
+-- =====================================================
+-- 10.3 Check Latitude and Longitude Validity
+-- =====================================================
+
+-- Identify coordinates outside valid geographic ranges.
+
+SELECT
+  COUNT(*) AS total_records,
+  COUNTIF(start_lat < -90 OR start_lat > 90) AS invalid_start_latitudes,
+  COUNTIF(start_lng < -180 OR start_lng > 180) AS invalid_start_longitudes,
+  COUNTIF(end_lat < -90 OR end_lat > 90) AS invalid_end_latitudes,
+  COUNTIF(end_lng < -180 OR end_lng > 180) AS invalid_end_longitudes
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`;
+
+
+-- =====================================================
+-- 10.3.2 Identify Coordinates Outside the Chicago Area
+-- =====================================================
+
+-- Identify coordinates outside a broad geographic boundary
+-- surrounding the Chicago metropolitan area.
+
+SELECT
+  COUNTIF(
+    start_lat IS NOT NULL
+    AND start_lng IS NOT NULL
+    AND (start_lat < 41.0 OR start_lat > 42.5
+      OR start_lng < -88.5 OR start_lng > -87.0)
+  ) AS outside_start_coordinates,
+  COUNTIF(
+    end_lat IS NOT NULL
+    AND end_lng IS NOT NULL
+    AND (end_lat < 41.0 OR end_lat > 42.5
+      OR end_lng < -88.5 OR end_lng > -87.0)
+  ) AS outside_end_coordinates
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`;
+
+
+-- =====================================================
+-- 10.4 Verify Final Dataset Record Count
+-- =====================================================
+
+-- Confirm the final cleaned dataset record count.
+
+SELECT
+  COUNT(*) AS final_total_records
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`;
