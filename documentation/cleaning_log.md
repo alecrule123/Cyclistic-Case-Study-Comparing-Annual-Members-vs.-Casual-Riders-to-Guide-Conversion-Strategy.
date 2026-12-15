@@ -81,7 +81,6 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
    - Confirmed `rideable_type` contained only `electric_bike` and `classic_bike`, accounting for all 6,386,033 records.
    - Found no unexpected or inconsistent category values.
    - No cleaning was necessary.
-
 8. Investigated and standardized starting station names.
    - Identified 107 station name variations across 52 starting station IDs.
    - Compared station names, coordinates, occurrence counts, and date ranges to investigate inconsistencies.
@@ -96,7 +95,6 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
      - `CHI01222`: Preserved Evanston Civic Center and Dempster CTA as separate locations.
      - `CHI02331`: Retained the single Hastings Test Station record without modification.
      - `CHI02371` and `CHI02372`: Preserved numbered public rack names because the numbers may identify distinct physical racks.
-
 9. Investigated and standardized ending station names.
    - Identified 105 ending station name variations across 51 ending station IDs.
    - Compared occurrence counts, average coordinates, and date ranges to investigate inconsistencies.
@@ -110,7 +108,24 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
      - `CHI01222`: Kept `Evanston Civic Center` and `Dempster CTA` as separate station names because they represent different locations rather than naming variations.
      - `CHI02197`: Changed the single `Cottage Grove Ave & 115th St` record to `Front Ave & 115th St` to match the selected standardized station name.
      - `CHI02331`: Kept the single `Hastings Test Station` record unchanged rather than assigning it another station name without sufficient evidence.
-     - `CHI02371` and `CHI02372`: Kept the numbered public rack names unchanged because the rack numbers may distinguish separate physical locations.                  
+     - `CHI02371` and `CHI02372`: Kept the numbered public rack names unchanged because the rack numbers may distinguish separate physical locations.
+10. Completed additional data quality checks.
+   - Inspected all seven STRING columns for empty strings.
+     - Checked `ride_id`, `rideable_type`, `member_casual`, `start_station_id`, `start_station_name`, `end_station_id`, and `end_station_name`.
+     - Confirmed that no empty strings were present in any of the seven columns.
+   - Investigated zero and unusually long ride durations.
+     - Identified 2,004 rides with durations recorded as 0 seconds.
+     - Identified a longest ride duration of 93,597 seconds (approximately 26 hours).
+     - Identified 5,046 rides exceeding 24 hours.
+     - Confirmed that all 5,046 rides exceeding 24 hours used classic bikes, including 4,007 casual rides and 1,039 member rides.
+     - Found that 5,034 of these rides lasted between 24 and 25 hours, while 12 lasted between 25 and 26 hours.
+     - Inspected the 20 longest rides to investigate unusually long durations.
+     - Retained all zero-duration and unusually long rides because there was insufficient evidence to determine that these records were invalid.
+   - Checked latitude and longitude values for invalid or geographically inconsistent coordinates.
+     - Confirmed that no starting or ending coordinates fell outside the valid global latitude and longitude ranges.
+     - Checked coordinates against broad geographic boundaries surrounding the Chicago metropolitan area.
+     - Found no starting or ending coordinates outside those boundaries.
+     - 
 ---
 
 ## 4. Data Quality Summary
