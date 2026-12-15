@@ -137,7 +137,7 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
 | Measurement | Result |
 |---|---|
 | Initial total records | 6,386,317 |
-| Final total records | TBD |
+| Final total records | 6,386,033 |
 | Duplicate records identified and removed | 35 |
 | Records with missing values identified | 2,117,581 |
 | Records with missing values removed | 0 |
