@@ -125,7 +125,7 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
      - Confirmed that no starting or ending coordinates fell outside the valid global latitude and longitude ranges.
      - Checked coordinates against broad geographic boundaries surrounding the Chicago metropolitan area.
      - Found no starting or ending coordinates outside those boundaries.
-     - 
+       
 ---
 
 ## 4. Data Quality Summary
