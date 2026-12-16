@@ -54,8 +54,7 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
    - Identified records with missing ending station names, IDs, and coordinates.
    - Compared records with missing station information against required analysis fields.
    - Confirmed all 2,117,709 records with missing station information still contained valid timestamps and rider categories.
-   - Investigated all 5,169 records with missing ending coordinates and confirmed they also lacked ending station information but retained the fields needed for primary
-   - analysis.
+   - Investigated all 5,169 records with missing ending coordinates and confirmed they also lacked ending station information but retained the fields needed for primary analysis.
    - Ran a final NULL check across all 13 columns in the fully standardized dataset.
    - Counted unique records containing at least one NULL value, identifying 2,117,709 affected records.
    - Retained all records with missing values because the missing information does not prevent the primary ride-duration and rider-type analyses.
