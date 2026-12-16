@@ -440,3 +440,41 @@ ORDER BY
 -- concentrated around tourist attractions and lakefront areas,
 -- while annual members' most popular starting stations were
 -- primarily located around downtown streets and intersections.
+
+-- -----------------------------------------------------
+-- 9.1 Weekday vs. Weekend Ride Distribution for Tableau
+-- -----------------------------------------------------
+
+-- Purpose:
+-- Compare weekday and weekend ride totals between
+-- casual riders and annual members.
+
+SELECT
+  member_casual,
+  CASE
+    WHEN EXTRACT(DAYOFWEEK FROM started_at) IN (1, 7)
+      THEN 'Weekend'
+    ELSE 'Weekday'
+  END AS day_type,
+  COUNT(*) AS total_rides
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+WHERE
+  started_at >= TIMESTAMP('2025-12-01')
+  AND started_at < TIMESTAMP('2026-12-01')
+GROUP BY
+  member_casual,
+  day_type
+ORDER BY
+  member_casual,
+  day_type;
+
+-- Results:
+-- Casual riders: 1,414,232 weekday rides and 853,772 weekend rides.
+-- Annual members: 3,142,652 weekday rides and 975,365 weekend rides.
+--
+-- Approximately 37.6% of casual rides occurred on weekends,
+-- compared with 23.7% of member rides.
+--
+-- Casual riders had a stronger weekend riding pattern,
+-- while annual members were more weekday-oriented.
