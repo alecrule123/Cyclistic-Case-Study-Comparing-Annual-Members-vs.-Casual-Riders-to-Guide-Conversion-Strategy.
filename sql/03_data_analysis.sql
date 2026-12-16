@@ -15,15 +15,23 @@ SELECT
   COUNT(*) AS total_rides
 FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+WHERE
+  started_at >= TIMESTAMP('2025-12-01')
+  AND started_at < TIMESTAMP('2026-12-01')
 GROUP BY
   member_casual
 ORDER BY
   total_rides DESC;
 
 -- Results:
--- Annual members: 4,118,024 rides
--- Casual riders: 2,268,009 rides
--- Annual members accounted for more total rides.
+-- Annual members: 4,118,017 rides
+-- Casual riders: 2,268,004 rides
+--
+-- Annual members accounted for approximately 64.5% of rides,
+-- while casual riders accounted for approximately 35.5%.
+--
+-- Annual members took approximately 1.82 times as many rides
+-- as casual riders during the analysis period.
 
 -- =====================================================
 -- 2. Average and Median Ride Duration
@@ -45,10 +53,20 @@ SELECT
     AS average_ride_duration_minutes
 FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+WHERE
+  started_at >= TIMESTAMP('2025-12-01')
+  AND started_at < TIMESTAMP('2026-12-01')
 GROUP BY
   member_casual
 ORDER BY
   member_casual;
+
+-- Results:
+-- Casual riders: 19.43 minutes
+-- Annual members: 11.69 minutes
+--
+-- Casual riders had a longer average ride duration
+-- than annual members.
 
 -- -----------------------------------------------------
 -- 2.2 Median Ride Duration
@@ -68,23 +86,24 @@ SELECT
   ) AS median_ride_duration_minutes
 FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+WHERE
+  started_at >= TIMESTAMP('2025-12-01')
+  AND started_at < TIMESTAMP('2026-12-01')
 GROUP BY
   member_casual
 ORDER BY
   member_casual;
 
 -- Results:
--- Average duration:
--- Casual riders: 19.44 minutes
--- Annual members: 11.69 minutes
+-- Casual riders: 10.48 minutes
+-- Annual members: 8.42 minutes
 --
--- Median duration:
--- Casual riders: 10.40 minutes
--- Annual members: 8.47 minutes
+-- Casual riders had a higher median ride duration
+-- than annual members.
 --
--- Casual riders had longer average and median ride durations.
--- The difference between mean and median suggests that
--- longer rides are pulling the averages upward.
+-- Both groups had average ride durations higher than
+-- their median durations, suggesting that longer rides
+-- pulled the averages upward.
 
 -- =====================================================
 -- 3. Rides by Day of Week
@@ -98,13 +117,15 @@ ORDER BY
 -- Compare the number of rides taken by each membership group
 -- across the seven days of the week.
 
-
 SELECT
   member_casual,
   FORMAT_TIMESTAMP('%A', started_at) AS day_of_week,
   COUNT(*) AS total_rides
 FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+WHERE
+  started_at >= TIMESTAMP('2025-12-01')
+  AND started_at < TIMESTAMP('2026-12-01')
 GROUP BY
   member_casual,
   day_of_week
@@ -112,14 +133,13 @@ ORDER BY
   member_casual,
   day_of_week;
 
-
 -- Results:
 -- Casual riders had their highest ride volume on Saturday
--- (482,497), followed by Sunday (371,280).
+-- (482,497), followed by Sunday (371,275).
 -- Their lowest ride volume was on Wednesday (261,097).
 --
 -- Annual members had their highest ride volume on Tuesday
--- (677,600) and their lowest on Sunday (442,855).
+-- (677,600) and their lowest on Sunday (442,848).
 --
 -- Weekend rides accounted for approximately 37.64% of
 -- casual rides and 23.69% of member rides.
@@ -139,7 +159,6 @@ ORDER BY
 -- Compare average ride duration by membership group
 -- across the seven days of the week.
 
-
 SELECT
   member_casual,
   FORMAT_TIMESTAMP('%A', started_at) AS day_of_week,
@@ -147,6 +166,9 @@ SELECT
     AS average_ride_duration_minutes
 FROM
   `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+WHERE
+  started_at >= TIMESTAMP('2025-12-01')
+  AND started_at < TIMESTAMP('2026-12-01')
 GROUP BY
   member_casual,
   day_of_week
@@ -154,10 +176,9 @@ ORDER BY
   member_casual,
   day_of_week;
 
-
 -- Results:
 -- Casual riders had their longest average rides on Sunday
--- (22.49 minutes), followed by Saturday (21.89 minutes).
+-- (22.48 minutes), followed by Saturday (21.89 minutes).
 -- Their shortest average rides occurred on Wednesday (16.36 minutes).
 --
 -- Annual members had their longest average rides on Saturday
