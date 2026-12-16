@@ -240,6 +240,61 @@ ORDER BY
 -- warmer months, while annual members maintained higher
 -- ride volume throughout the year.
 
+-- -----------------------------------------------------
+-- 5.1 Monthly Ride Distribution for Visualization
+-- -----------------------------------------------------
+
+-- Purpose:
+-- Calculate the percentage of each membership group's
+-- total annual rides that occurred in each month.
+-- This allows monthly riding patterns to be compared
+-- without differences in total ride volume dominating
+-- the comparison.
+
+WITH monthly_rides AS (
+  SELECT
+    member_casual,
+    FORMAT_TIMESTAMP('%Y-%m', started_at) AS month,
+    COUNT(*) AS total_rides
+  FROM
+    `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+  WHERE
+    started_at >= TIMESTAMP('2025-12-01')
+    AND started_at < TIMESTAMP('2026-12-01')
+  GROUP BY
+    member_casual,
+    month
+)
+
+SELECT
+  member_casual,
+  month,
+  total_rides,
+  ROUND(
+    total_rides * 100.0 /
+    SUM(total_rides) OVER (PARTITION BY member_casual),
+    2
+  ) AS percentage_of_group_rides
+FROM
+  monthly_rides
+ORDER BY
+  month,
+  member_casual;
+
+-- Results:
+-- Casual riders had their highest monthly share of rides
+-- in July (15.78%), followed by August (15.30%).
+--
+-- Annual members had their highest monthly share of rides
+-- in August (12.65%), followed by July (12.42%).
+--
+-- July and August accounted for approximately 31.08% of
+-- casual riders' annual rides and 25.07% of member rides.
+--
+-- Casual riders' activity was more concentrated in the
+-- warmer months, while members had a more distributed
+-- pattern throughout the year.
+
 -- =====================================================
 -- 6. Bike Type Preferences
 -- =====================================================
