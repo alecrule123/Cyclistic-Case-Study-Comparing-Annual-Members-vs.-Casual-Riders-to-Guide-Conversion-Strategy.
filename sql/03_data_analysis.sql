@@ -362,5 +362,5 @@ ORDER BY
 --
 -- Casual riders' most popular starting stations were more
 -- concentrated around tourist attractions and lakefront areas,
--- while annual members' most popular stations were primarily
--- located around downtown streets and intersections.
+-- while annual members' most popular starting stations were
+-- primarily located around downtown streets and intersections.
