@@ -1630,7 +1630,7 @@ SELECT
         THEN 'Meade Ave & Belmont Ave'
 
       WHEN end_station_id = 'CHI01797'
-        THEN 'St Louis St & 71st St'
+        THEN 'St Louis Ave & 71st St'
 
       WHEN end_station_id = 'CHI01837'
         THEN 'Lincoln Ave & Roscoe St'
