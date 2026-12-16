@@ -85,3 +85,44 @@ ORDER BY
 -- Casual riders had longer average and median ride durations.
 -- The difference between mean and median suggests that
 -- longer rides are pulling the averages upward.
+
+-- =====================================================
+-- 3. Rides by Day of Week
+-- =====================================================
+
+-- Business question:
+-- Do casual riders and annual members use Cyclistic differently
+-- depending on the day of the week?
+
+-- Purpose:
+-- Compare the number of rides taken by each membership group
+-- across the seven days of the week.
+
+
+SELECT
+  member_casual,
+  FORMAT_TIMESTAMP('%A', started_at) AS day_of_week,
+  COUNT(*) AS total_rides
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+GROUP BY
+  member_casual,
+  day_of_week
+ORDER BY
+  member_casual,
+  day_of_week;
+
+
+-- Results:
+-- Casual riders had their highest ride volume on Saturday
+-- (482,497), followed by Sunday (371,280).
+-- Their lowest ride volume was on Wednesday (261,097).
+--
+-- Annual members had their highest ride volume on Tuesday
+-- (677,600) and their lowest on Sunday (442,855).
+--
+-- Weekend rides accounted for approximately 37.64% of
+-- casual rides and 23.69% of member rides.
+--
+-- Casual riders showed a stronger weekend usage pattern,
+-- while annual members had a more weekday-oriented pattern.
