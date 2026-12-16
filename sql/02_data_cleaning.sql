@@ -5,7 +5,24 @@
 -- sections only after their referenced tables are available.
 
 -- =====================================================
--- 1. Combine Monthly Tables
+-- 1. Inspect Monthly Table Schemas
+-- =====================================================
+
+-- Inspect column names and data types across all 12 monthly tables
+-- to identify inconsistencies before combining the data.
+
+SELECT
+  table_name,
+  column_name,
+  data_type
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.INFORMATION_SCHEMA.COLUMNS`
+ORDER BY
+  column_name,
+  table_name;
+
+-- =====================================================
+-- 2. Combine Monthly Tables
 -- =====================================================
 
 -- Combined all 12 monthly tables into one table using UNION ALL
@@ -239,17 +256,6 @@ SELECT
   start_station_name,
   started_at
 FROM `cyclistic-bike-share-analysis0.cyclistic_data.november_2026`;
-
--- =====================================================
--- 2. Inspect Monthly Table Schemas
--- =====================================================
-
--- Queried INFORMATION_SCHEMA.COLUMNS to inspect column names
--- and data types across the 12 monthly tables.
--- Identified ride_id as INTEGER in October and November 2026,
--- while the other monthly tables used STRING.
--- The data type inconsistency was corrected using CAST()
--- when creating the combined dataset in Section 1.
 
 -- =====================================================
 -- 3. Identify and Remove Duplicate Records
