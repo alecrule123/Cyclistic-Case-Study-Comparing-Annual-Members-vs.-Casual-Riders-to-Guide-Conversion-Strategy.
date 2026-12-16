@@ -241,6 +241,17 @@ SELECT
 FROM `cyclistic-bike-share-analysis0.cyclistic_data.november_2026`;
 
 -- =====================================================
+-- 2. Inspect Monthly Table Schemas
+-- =====================================================
+
+-- Queried INFORMATION_SCHEMA.COLUMNS to inspect column names
+-- and data types across the 12 monthly tables.
+-- Identified ride_id as INTEGER in October and November 2026,
+-- while the other monthly tables used STRING.
+-- The data type inconsistency was corrected using CAST()
+-- when creating the combined dataset in Section 1.
+
+-- =====================================================
 -- 3. Identify and Remove Duplicate Records
 -- =====================================================
 
