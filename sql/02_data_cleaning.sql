@@ -1,3 +1,9 @@
+-- NOTE:
+-- Queries are organized by data-cleaning topic and documented
+-- in the order of the cleaning sections. Some follow-up queries
+-- were performed after later tables were created. Run individual
+-- sections only after their referenced tables are available.
+
 -- =====================================================
 -- 1. Combine Monthly Tables
 -- =====================================================
