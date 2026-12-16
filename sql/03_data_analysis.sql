@@ -26,14 +26,18 @@ ORDER BY
 -- Annual members accounted for more total rides.
 
 -- =====================================================
--- 2. Average Ride Duration
+-- 2. Average and Median Ride Duration
 -- =====================================================
 
 -- Business question:
 -- Do casual riders or annual members take longer rides on average?
 
 -- Purpose:
--- Compare the average ride duration between the two membership groups.
+-- Compare the average and median ride duration between the two membership groups.
+
+-- -----------------------------------------------------
+-- 2.1 Average Ride Duration
+-- -----------------------------------------------------
 
 SELECT
   member_casual,
@@ -46,8 +50,38 @@ GROUP BY
 ORDER BY
   member_casual;
 
+-- -----------------------------------------------------
+-- 2.2 Median Ride Duration
+-- -----------------------------------------------------
+
+-- Calculate the median ride duration for each membership group.
+-- Use seconds instead of minutes to preserve decimal precision,
+-- since TIMESTAMP_DIFF in MINUTE returns whole-minute values.
+-- Divide the median seconds by 60 to convert the result to minutes.
+
+SELECT
+  member_casual,
+  ROUND(
+    APPROX_QUANTILES(
+      TIMESTAMP_DIFF(ended_at, started_at, SECOND), 2
+    )[OFFSET(1)] / 60, 2
+  ) AS median_ride_duration_minutes
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+GROUP BY
+  member_casual
+ORDER BY
+  member_casual;
+
 -- Results:
+-- Average duration:
 -- Casual riders: 19.44 minutes
 -- Annual members: 11.69 minutes
--- Casual riders averaged approximately 66% longer rides.
-
+--
+-- Median duration:
+-- Casual riders: 10.40 minutes
+-- Annual members: 8.47 minutes
+--
+-- Casual riders had longer average and median ride durations.
+-- The difference between mean and median suggests that
+-- longer rides are pulling the averages upward.
