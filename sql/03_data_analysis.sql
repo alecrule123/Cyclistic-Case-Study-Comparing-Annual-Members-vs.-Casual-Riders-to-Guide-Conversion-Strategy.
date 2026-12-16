@@ -263,3 +263,49 @@ ORDER BY
 --
 -- Casual riders had a higher percentage of electric bike
 -- usage than annual members.
+
+-- =====================================================
+-- 7. Hourly Ride Patterns
+-- =====================================================
+
+-- Business question:
+-- Do casual riders and annual members use Cyclistic
+-- at different times of the day?
+
+-- Purpose:
+-- Compare the number of rides taken by each membership
+-- group during each hour of the day.
+
+SELECT
+  member_casual,
+  EXTRACT(HOUR FROM started_at) AS hour_of_day,
+  COUNT(*) AS total_rides
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+WHERE
+  started_at >= TIMESTAMP('2025-12-01')
+  AND started_at < TIMESTAMP('2026-12-01')
+GROUP BY
+  member_casual,
+  hour_of_day
+ORDER BY
+  hour_of_day,
+  member_casual;
+
+
+-- Results:
+-- Both casual riders and annual members had their highest
+-- ride volume at 5 PM.
+--
+-- Casual riders recorded 212,427 rides at 5 PM, followed
+-- by 195,957 rides at 4 PM.
+--
+-- Annual members recorded 440,871 rides at 5 PM, followed
+-- by 387,605 rides at 4 PM.
+--
+-- Annual members also showed a noticeable increase in
+-- ride volume during morning commuting hours, particularly
+-- between 6 AM and 8 AM.
+--
+-- Casual riders had a more spread-out usage pattern
+-- throughout the late morning and afternoon.
