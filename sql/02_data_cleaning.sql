@@ -8,8 +8,11 @@
 -- 1. Inspect Monthly Table Schemas
 -- =====================================================
 
--- Inspect column names and data types across all 12 monthly tables
--- to identify inconsistencies before combining the data.
+-- Inspected the schemas of all 12 monthly tables using
+-- INFORMATION_SCHEMA.COLUMNS to compare column names and data types.
+-- Identified an inconsistent data type for ride_id in October
+-- and November 2026, where it was imported as INTEGER instead
+-- of STRING.
 
 SELECT
   table_name,
