@@ -126,3 +126,44 @@ ORDER BY
 --
 -- Casual riders showed a stronger weekend usage pattern,
 -- while annual members had a more weekday-oriented pattern.
+
+-- =====================================================
+-- 4. Average Ride Duration by Day of Week
+-- =====================================================
+
+-- Business question:
+-- Do casual riders and annual members take longer rides
+-- on certain days of the week?
+
+-- Purpose:
+-- Compare average ride duration by membership group
+-- across the seven days of the week.
+
+
+SELECT
+  member_casual,
+  FORMAT_TIMESTAMP('%A', started_at) AS day_of_week,
+  ROUND(AVG(TIMESTAMP_DIFF(ended_at, started_at, MINUTE)), 2)
+    AS average_ride_duration_minutes
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+GROUP BY
+  member_casual,
+  day_of_week
+ORDER BY
+  member_casual,
+  day_of_week;
+
+
+-- Results:
+-- Casual riders had their longest average rides on Sunday
+-- (22.49 minutes), followed by Saturday (21.89 minutes).
+-- Their shortest average rides occurred on Wednesday (16.36 minutes).
+--
+-- Annual members had their longest average rides on Saturday
+-- (12.95 minutes), followed by Sunday (12.83 minutes).
+-- Their shortest average rides occurred on Wednesday (11.09 minutes).
+--
+-- Both membership groups took longer rides on weekends.
+-- Casual riders had longer average ride durations than members
+-- on every day of the week.
