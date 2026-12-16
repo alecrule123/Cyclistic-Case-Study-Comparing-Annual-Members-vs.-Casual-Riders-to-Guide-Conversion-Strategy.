@@ -218,3 +218,48 @@ ORDER BY
 -- Casual rider usage appeared more concentrated in the
 -- warmer months, while annual members maintained higher
 -- ride volume throughout the year.
+
+-- =====================================================
+-- 6. Bike Type Preferences
+-- =====================================================
+
+-- Business question:
+-- Do casual riders and annual members prefer different
+-- types of Cyclistic bikes?
+
+-- Purpose:
+-- Compare the number of rides each membership group takes
+-- using each bike type.
+
+SELECT
+  member_casual,
+  rideable_type,
+  COUNT(*) AS total_rides
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+WHERE
+  started_at >= TIMESTAMP('2025-12-01')
+  AND started_at < TIMESTAMP('2026-12-01')
+GROUP BY
+  member_casual,
+  rideable_type
+ORDER BY
+  member_casual,
+  total_rides DESC;
+
+
+-- Results:
+-- Both casual riders and annual members used electric bikes
+-- more often than classic bikes.
+--
+-- Casual riders took 1,735,664 electric bike rides and
+-- 532,340 classic bike rides.
+--
+-- Annual members took 2,897,040 electric bike rides and
+-- 1,220,977 classic bike rides.
+--
+-- Electric bikes accounted for approximately 76.5% of
+-- casual rides and 70.4% of member rides.
+--
+-- Casual riders had a higher percentage of electric bike
+-- usage than annual members.
