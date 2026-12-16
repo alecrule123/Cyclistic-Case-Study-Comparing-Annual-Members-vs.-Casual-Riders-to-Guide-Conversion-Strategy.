@@ -132,8 +132,6 @@ This document records the steps taken to inspect, clean, and prepare the Cyclist
 
 ## 4. Data Quality Summary
 
-*To be completed after inspecting and cleaning the dataset.*
-
 | Measurement | Result |
 |---|---|
 | Initial total records | 6,386,317 |
