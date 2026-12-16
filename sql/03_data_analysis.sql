@@ -167,3 +167,54 @@ ORDER BY
 -- Both membership groups took longer rides on weekends.
 -- Casual riders had longer average ride durations than members
 -- on every day of the week.
+
+-- =====================================================
+-- 5. Monthly Ride Trends
+-- =====================================================
+
+-- Business question:
+-- Do casual riders and annual members use Cyclistic
+-- differently across the months of the year?
+
+-- Purpose:
+-- Compare monthly ride volume between the two membership
+-- groups to identify seasonal patterns.
+
+-- Limit the analysis to December 2025 through November 2026.
+
+SELECT
+  member_casual,
+  FORMAT_TIMESTAMP('%Y-%m', started_at) AS month,
+  COUNT(*) AS total_rides
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+WHERE
+  started_at >= TIMESTAMP('2025-12-01')
+  AND started_at < TIMESTAMP('2026-12-01')
+GROUP BY
+  member_casual,
+  month
+ORDER BY
+  month,
+  member_casual;
+
+
+-- Results:
+-- Annual members took more rides than casual riders
+-- during every month of the analysis period.
+--
+-- Casual riders had their highest ride volume in July
+-- (357,779 rides) and their lowest in January
+-- (24,740 rides).
+--
+-- Annual members had their highest ride volume in August
+-- (521,092 rides) and their lowest in December
+-- (112,455 rides).
+--
+-- Both membership groups experienced increased ride volume
+-- during the warmer months and lower ride volume during
+-- the colder months.
+--
+-- Casual rider usage appeared more concentrated in the
+-- warmer months, while annual members maintained higher
+-- ride volume throughout the year.
