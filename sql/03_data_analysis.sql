@@ -309,3 +309,58 @@ ORDER BY
 --
 -- Casual riders had a more spread-out usage pattern
 -- throughout the late morning and afternoon.
+
+-- =====================================================
+-- 8. Starting Station Popularity
+-- =====================================================
+
+-- Business question:
+-- Do casual riders and annual members tend to start
+-- their rides at different Cyclistic stations?
+
+-- Purpose:
+-- Identify the most popular starting stations for each
+-- membership group and compare their usage.
+
+SELECT
+  member_casual,
+  start_station_name,
+  COUNT(*) AS total_rides
+FROM
+  `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+WHERE
+  started_at >= TIMESTAMP('2025-12-01')
+  AND started_at < TIMESTAMP('2026-12-01')
+  AND start_station_name IS NOT NULL
+GROUP BY
+  member_casual,
+  start_station_name
+ORDER BY
+  member_casual,
+  total_rides DESC;
+
+
+-- Results:
+-- The top 10 starting stations for casual riders included
+-- several popular Chicago attractions and lakefront locations.
+--
+-- Navy Pier was the most popular starting station for casual
+-- riders, with 50,590 rides.
+--
+-- Other popular casual rider starting stations included
+-- DuSable Lake Shore Dr & Monroe St (28,577),
+-- Michigan Ave & Oak St (21,052), and Millennium Park (17,349).
+--
+-- Annual members had a different pattern. Their most popular
+-- starting stations were primarily downtown street
+-- intersections.
+--
+-- Canal St & Madison St was the most popular starting station
+-- for annual members, with 23,384 rides, followed by
+-- State St & Chicago Ave (23,263) and
+-- Kingsbury St & Kinzie St 2 (23,110).
+--
+-- Casual riders' most popular starting stations were more
+-- concentrated around tourist attractions and lakefront areas,
+-- while annual members' most popular stations were primarily
+-- located around downtown streets and intersections.
