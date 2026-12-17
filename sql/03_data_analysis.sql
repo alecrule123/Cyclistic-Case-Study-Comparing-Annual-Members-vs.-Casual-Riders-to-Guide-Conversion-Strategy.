@@ -442,6 +442,84 @@ ORDER BY
 -- primarily located around downtown streets and intersections.
 
 -- -----------------------------------------------------
+-- 8.1 Top 5 Starting Stations for Visualization
+-- -----------------------------------------------------
+
+-- Purpose:
+-- Identify the five most popular starting stations for
+-- each membership group and calculate the percentage
+-- of each group's rides that started at those stations.
+-- This prepares the results for the Tableau visualization.
+
+WITH station_rides AS (
+  SELECT
+    member_casual,
+    start_station_name,
+    COUNT(*) AS total_rides
+  FROM
+    `cyclistic-bike-share-analysis0.cyclistic_data.cyclistic_trips_final`
+  WHERE
+    started_at >= TIMESTAMP('2025-12-01')
+    AND started_at < TIMESTAMP('2026-12-01')
+    AND start_station_name IS NOT NULL
+  GROUP BY
+    member_casual,
+    start_station_name
+),
+
+station_percentages AS (
+  SELECT
+    member_casual,
+    start_station_name,
+    total_rides,
+    ROUND(
+      total_rides * 100.0 /
+      SUM(total_rides) OVER (PARTITION BY member_casual),
+      2
+    ) AS percentage_of_group_rides
+  FROM
+    station_rides
+),
+
+ranked_stations AS (
+  SELECT
+    *,
+    ROW_NUMBER() OVER (
+      PARTITION BY member_casual
+      ORDER BY total_rides DESC
+    ) AS station_rank
+  FROM
+    station_percentages
+)
+
+SELECT
+  member_casual,
+  start_station_name,
+  total_rides,
+  percentage_of_group_rides
+FROM
+  ranked_stations
+WHERE
+  station_rank <= 5
+ORDER BY
+  member_casual,
+  station_rank;
+
+-- Results:
+-- Casual riders' most popular starting station was Navy Pier,
+-- accounting for 2.84% of rides with known starting stations.
+--
+-- The top five casual starting stations accounted for
+-- approximately 7.54% of rides with known starting stations.
+--
+-- Annual members' top starting stations were more evenly
+-- distributed, with percentages ranging from 0.63% to 0.71%.
+-- Their top five stations accounted for approximately 3.42%.
+--
+-- Casual riders showed greater concentration around their
+-- most popular starting stations than annual members.
+
+-- -----------------------------------------------------
 -- 9.1 Weekday vs. Weekend Ride Distribution for Tableau
 -- -----------------------------------------------------
 
