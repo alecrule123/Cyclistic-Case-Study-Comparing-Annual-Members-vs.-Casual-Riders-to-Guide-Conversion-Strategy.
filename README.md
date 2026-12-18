@@ -114,7 +114,7 @@ Based on the findings, the following recommendations could help Cyclistic increa
 
 2. **Focus marketing efforts during warmer months.** Casual riding activity increased substantially during the warmer months. Cyclistic could use this period to introduce membership offers and reach riders when bike usage is already high.
 
-3. **Use popular casual-rider locations for targeted marketing.** Casual riders had higher concentrations at popular locations such as Navy Pier, Millennium Park, and lakefront stations. These locations could provide opportunities for targeted membership promotions.
+3. **Use popular casual-rider locations for targeted marketing.** Casual riders had higher concentrations at popular locations such as Navy Pier, Millennium Park, and Lakefront Stations. These locations could provide opportunities for targeted membership promotions.
 
 These recommendations are potential strategies based on observed riding patterns. The dataset does not directly explain why riders choose casual or annual memberships.
 
