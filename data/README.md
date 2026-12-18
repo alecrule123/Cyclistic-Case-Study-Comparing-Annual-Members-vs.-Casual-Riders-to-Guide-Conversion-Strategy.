@@ -1,1 +1,189 @@
+Cyclistic Bike-Share Analysis
 
+Project Overview
+
+This project analyzes historical bike-share data from Cyclistic, a fictional bike-share company based in Chicago. The purpose of the analysis is to understand how annual members and casual riders use Cyclistic bikes differently and identify opportunities to increase annual memberships.
+
+The analysis covers 12 months of ride data, from December 2025 through November 2026.
+
+Business Task
+
+How do annual members and casual riders use Cyclistic bikes differently?
+
+The goal is to identify differences in riding behavior between the two membership groups and use those findings to develop recommendations that could help convert casual riders into annual members.
+
+Data Sources
+
+The project uses the Cyclistic Historical Bike-Share Trip Data, consisting of 12 monthly CSV files covering December 2025 through November 2026.
+
+The dataset includes information such as:
+
+Ride identification numbers
+
+Bike types
+
+Starting and ending station names and IDs
+
+Ride start and end timestamps
+
+Starting and ending coordinates
+
+Rider membership type
+
+Tools Used
+
+Google BigQuery: Data storage, cleaning, and analysis.
+
+SQL: Combining monthly datasets, cleaning records, and analyzing riding patterns.
+
+Tableau Public: Creating visualizations to communicate the findings.
+
+Data Cleaning
+
+The 12 monthly datasets were imported into BigQuery and combined into one table for analysis.
+
+The cleaning process included:
+
+Inspecting monthly table schemas and correcting inconsistent data types.
+
+Combining all 12 monthly datasets.
+
+Identifying and removing duplicate ride records.
+
+Removing leading and trailing whitespace from station names and IDs.
+
+Reviewing missing values and filling 161 missing ending station IDs using verified station-name matches.
+
+Identifying and removing records with invalid timestamps.
+
+Checking membership and bike-type categories for unexpected values.
+
+Standardizing starting and ending station names using the 2026 City of Chicago Divvy station information.
+
+Performing additional data quality checks on ride durations, empty strings, and coordinates.
+
+Data Quality Summary
+
+Measure
+
+Result
+
+Initial records
+
+6,386,317
+
+Final records
+
+6,386,033
+
+Duplicate records removed
+
+35
+
+Invalid timestamp records removed
+
+249
+
+Records with missing values removed
+
+0
+
+Records with at least one missing value remaining
+
+2,117,581
+
+Missing station information was retained when it did not prevent the primary analysis. Unusual ride durations, including zero-second and rides longer than 24 hours, were also retained after review because unusual durations alone did not establish that a record was invalid.
+
+Data Analysis
+
+The analysis focused on comparing ride volume, duration, timing, and station usage between casual riders and annual members.
+
+The following questions were explored:
+
+How many rides were taken by each membership group?
+
+Which group had longer average and median ride durations?
+
+How did ride volume differ by day of the week?
+
+How did average ride duration vary by day of the week?
+
+How did riding patterns change throughout the year?
+
+Which bike types were preferred by each membership group?
+
+What hours of the day had the highest ride activity?
+
+Which starting stations were most popular for each membership group?
+
+Visualizations
+
+The following Tableau visualizations were created to highlight the most important patterns in the analysis.
+
+1. Monthly Ride Distribution by Membership Type
+
+[Insert monthly ride distribution visualization here]
+
+2. Weekday vs. Weekend Ride Distribution
+
+[Insert weekday vs. weekend visualization here]
+
+3. Hourly Ride Patterns by Membership Type
+
+[Insert hourly ride patterns visualization here]
+
+4. Top Starting Stations by Membership Type
+
+[Insert starting station dashboard here]
+
+Key Findings
+
+The analysis revealed several differences between casual riders and annual members:
+
+Ride volume: Annual members accounted for approximately 64.5% of rides, while casual riders accounted for approximately 35.5%.
+
+Ride duration: Casual riders had longer average rides (19.43 minutes) than annual members (11.69 minutes).
+
+Weekend usage: Approximately 37.6% of casual rides occurred on weekends, compared with 23.7% of member rides.
+
+Seasonal patterns: Both groups had higher ride volumes during warmer months, but casual rider activity showed a stronger seasonal pattern.
+
+Bike preferences: Both groups used electric bikes more often than classic bikes. Electric bikes accounted for approximately 76.5% of casual rides and 70.4% of member rides.
+
+Hourly patterns: Both groups had their highest ride volume during the late afternoon, particularly around 5 PM. Members also showed stronger morning activity.
+
+Starting stations: Casual riders had greater concentration among their five most popular starting stations (7.54% of rides with known starting stations) than annual members (3.42%).
+
+Recommendations
+
+Based on the findings, the following recommendations could help Cyclistic increase annual memberships:
+
+Target casual riders with weekend membership promotions. Casual riders had a stronger weekend riding pattern than annual members. Promotions that highlight the value of membership for frequent weekend use could encourage conversions.
+
+Focus marketing efforts during warmer months. Casual riding activity increased substantially during the warmer months. Cyclistic could use this period to introduce membership offers and reach riders when bike usage is already high.
+
+Use popular casual-rider locations for targeted marketing. Casual riders had higher concentrations at popular locations such as Navy Pier, Millennium Park, and lakefront stations. These locations could provide opportunities for targeted membership promotions.
+
+These recommendations are potential strategies based on observed riding patterns. The dataset does not directly explain why riders choose casual or annual memberships.
+
+Conclusion
+
+This analysis identified several differences in how casual riders and annual members use Cyclistic bikes. Casual riders generally took longer rides, used bikes more frequently on weekends, and showed stronger seasonal patterns. Annual members accounted for a larger share of total rides and had more weekday-oriented usage.
+
+These findings provide opportunities for Cyclistic to develop targeted marketing strategies and encourage casual riders to become annual members.
+
+Project Files
+
+The GitHub repository contains the SQL scripts, cleaning documentation, and project materials used throughout the analysis.
+
+sql/ – SQL scripts for data import, cleaning, and analysis.
+
+documentation/ – Data cleaning log and documentation.
+
+visuals/ – Exported Tableau visualizations.
+
+tableau/ – Tableau workbook files.
+
+data/ – Information about the original dataset and local data organization.
+
+Raw monthly CSV files are not included in the repository.
