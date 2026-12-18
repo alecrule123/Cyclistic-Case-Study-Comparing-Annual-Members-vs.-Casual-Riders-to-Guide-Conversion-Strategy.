@@ -120,9 +120,11 @@ These recommendations are potential strategies based on observed riding patterns
 
 ## Conclusion
 
-This analysis identified several differences in how casual riders and annual members use Cyclistic bikes. Casual riders generally took longer rides, used bikes more frequently on weekends, and showed stronger seasonal patterns. Annual members accounted for a larger share of total rides and had more weekday-oriented usage.
+The analysis revealed clear differences in how casual riders and annual members use Cyclistic bikes. Casual riders were more active on weekends, took longer rides, and showed greater seasonal variation, while annual members demonstrated more consistent, weekday-oriented riding patterns.
 
-These findings provide opportunities for Cyclistic to develop targeted marketing strategies and encourage casual riders to become annual members.
+These differences present opportunities for Cyclistic to tailor its membership marketing to casual riders. By focusing on weekend promotions, increasing outreach during the spring and summer months, and targeting popular casual-rider locations, Cyclistic could better communicate the value of annual memberships and encourage more casual riders to become members.
+
+Although the data identifies differences in riding behavior, further research into rider motivations and membership preferences would help determine which strategies are most effective at increasing conversions.
 
 ## Project Files
 
