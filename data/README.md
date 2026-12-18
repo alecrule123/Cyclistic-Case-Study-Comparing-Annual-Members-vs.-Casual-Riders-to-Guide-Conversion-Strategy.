@@ -48,14 +48,14 @@ The cleaning process included:
 
 ### Data Quality Summary
 
-| Measure | Result |
-|---|---:|
-| Initial records | 6,386,317 |
-| Final records | 6,386,033 |
-| Duplicate records removed | 35 |
-| Invalid timestamp records removed | 249 |
-| Records with missing values removed | 0 |
-| Records with at least one missing value remaining | 2,117,581 |
+| **Measurement**                          | **Result** |
+| ---------------------------------------- | ---------- |
+| Initial total records                    | 6,386,317  |
+| Final total records                      | 6,386,033  |
+| Duplicate records identified and removed | 35         |
+| Records with missing values identified   | 2,117,581 |
+| Records with missing values removed      | 0          |
+| Invalid records identified and removed   | 249        |
 
 Missing station information was retained when it did not prevent the primary analysis. Unusual ride durations, including zero-second and rides longer than 24 hours, were also retained after review because unusual durations alone did not establish that a record was invalid.
 
