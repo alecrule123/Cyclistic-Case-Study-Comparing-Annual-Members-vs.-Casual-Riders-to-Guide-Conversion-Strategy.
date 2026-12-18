@@ -80,19 +80,19 @@ The following Tableau visualizations were created to highlight the most importan
 
 ### 1. Monthly Ride Distribution by Membership Type
 
-*Insert monthly ride distribution visualization here.*
+![Monthly Ride Distribution](visuals/Monthly Ride Distribution.png)
 
 ### 2. Weekday vs. Weekend Ride Distribution
 
-*Insert weekday vs. weekend visualization here.*
+![Weekday vs. Weekend Ride Distribution](visuals/Weekday vs. Weekend Ride Distribution.png)
 
 ### 3. Hourly Ride Patterns by Membership Type
 
-*Insert hourly ride patterns visualization here.*
+![Hourly Ride Patterns](visuals/Hourly Ride Patterns.png)
 
 ### 4. Top Starting Stations by Membership Type
 
-*Insert starting station dashboard here.*
+![Top Starting Stations](visuals/Top Starting Stations.png)
 
 ## Key Findings
 
