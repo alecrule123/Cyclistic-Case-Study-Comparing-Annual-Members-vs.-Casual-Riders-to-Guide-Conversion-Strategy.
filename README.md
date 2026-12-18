@@ -80,7 +80,7 @@ The following Tableau visualizations were created to highlight the most importan
 
 ### 1. Monthly Ride Distribution by Membership Type
 
-![Monthly Ride Distribution](visuals/Monthly Ride Distribution.png)
+![Monthly Ride Distribution](visuals/Monthly%20Ride%20Distribution.png)
 
 ### 2. Weekday vs. Weekend Ride Distribution
 
