@@ -76,23 +76,29 @@ The following questions were explored:
 
 ## Visualizations
 
-The following Tableau visualizations were created to highlight the most important patterns in the analysis.
-
 ### 1. Monthly Ride Distribution by Membership Type
 
 ![Monthly Ride Distribution](visuals/Monthly%20Ride%20Distribution.png)
+
+[View Interactive Visualizations on Tableau Public](https://public.tableau.com/app/profile/nicholas.rule/viz/cyclistic_bike_share_analysis/MonthlyRideDistribution)
 
 ### 2. Weekday vs. Weekend Ride Distribution
 
 ![Weekday vs. Weekend Ride Distribution](visuals/Weekday%20vs.%20Weekend%20Ride%20Distribution.png)
 
+[View Interactive Visualizations on Tableau Public](https://public.tableau.com/app/profile/nicholas.rule/viz/cyclistic_bike_share_analysis/MonthlyRideDistribution)
+
 ### 3. Hourly Ride Patterns by Membership Type
 
 ![Hourly Ride Patterns](visuals/Hourly%20Ride%20Patterns.png)
 
+[View Interactive Visualizations on Tableau Public](https://public.tableau.com/app/profile/nicholas.rule/viz/cyclistic_bike_share_analysis/MonthlyRideDistribution)
+
 ### 4. Top Starting Stations by Membership Type
 
 ![Top Starting Stations](visuals/Top%20Starting%20Stations.png)
+
+[View Interactive Dashboard on Tableau Public](https://public.tableau.com/app/profile/nicholas.rule/viz/cyclistic_bike_share_analysis/MonthlyRideDistribution)
 
 ## Key Findings
 
