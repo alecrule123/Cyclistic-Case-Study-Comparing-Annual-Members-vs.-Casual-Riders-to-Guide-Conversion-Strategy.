@@ -104,7 +104,7 @@ The following questions were explored:
 
 The analysis revealed several differences in how casual riders and annual members use Cyclistic bikes:
 
-- **Ride volume:** Annual members accounted for approximately 64.5% of rides, while casual riders accounted for approximately 35.5%. This shows that casual riders already represent a substantial portion of Cyclistic's ridership and provide an opportunity for potential membership growth.
+- **Ride volume:** Annual members accounted for 4,118,017 rides (64.5%), while casual riders accounted for 2,268,004 rides (35.5%). This shows that casual riders represent a substantial portion of Cyclistic's overall ridership and provide an opportunity for potential membership growth.
 
 - **Ride duration:** Casual riders had longer average rides (19.43 minutes) than annual members (11.69 minutes). This suggests that casual riders may place value on longer recreational rides, which could be considered when promoting annual memberships.
 
