@@ -142,7 +142,6 @@ Although the data identifies differences in riding behavior, further research in
 
 The GitHub repository contains the SQL scripts, cleaning documentation, and project materials used throughout the analysis.
 
-- [Data Folder README](data/README.md)
 - [Data Cleaning Log](documentation/cleaning_log.md)
 - [Data Import SQL](sql/01_data_import.sql)
 - [Data Cleaning SQL](sql/02_data_cleaning.sql)
